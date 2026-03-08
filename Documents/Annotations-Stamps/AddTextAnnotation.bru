@@ -1,0 +1,236 @@
+meta {
+  name: AddTextAnnotation
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Annotation
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "Annotations": [
+          {
+              "PageNumber": 0,
+              "SectionNumber": 0,
+              "AnnotationsPlacement": {
+                  "Items": [
+                      {
+                          "$type": "Annotation",
+                          "Layer": [
+                              {
+                                  "Id": "1",
+                                  "Items": [
+                                      {
+                                          "$type": "TextEntry",
+                                          "Font": {
+                                              "FontName": "Lucida Console",
+                                              "Bold": true,
+                                              "Italic": true,
+                                              "Underlined": false,
+                                              "StrikeThrough": false,
+                                              "FontSize": 200,
+                                              "Spacing": 0
+                                          },
+                                          "Value": "Test annotation",
+                                          "Location": {
+                                              "Left": 100,
+                                              "Top": 100,
+                                              "Width": 1500,
+                                              "Height": 500
+                                          },
+                                          "Color": "Black",
+                                          "Rotation": 0,
+                                          "Transparent": false,
+                                          "StrokeWidth": 50
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to add an annotation to a specific document in a file cabinet. The annotation can include various properties such as the location, font style, signature, user name, visibility, and more.
+  
+  To add an annotation, make an HTTP POST request to the following endpoint:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Annotation
+  
+   ```
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - `ServerUrl`: The URL of the server hosting the file cabinet.
+  - `Platform`: The platform on which the file cabinet is hosted.
+  - `FileCabinetId`: The ID of the file cabinet containing the document.
+  - `DocumentId`: The ID of the document.
+      
+  
+  The request body needs to contain an annotation object in this format:
+  
+  ``` json
+  {
+      "Annotations": [
+          {
+              "PageNumber": 0,
+              "SectionNumber": 0,
+              "AnnotationsPlacement": {
+                  "Items": [
+                      {
+                          "$type": "Annotation",
+                          "Layer": [
+                              {
+                                  "Id": "1",
+                                  "Items": [
+                                      {
+                                          "$type": "TextEntry",
+                                          "Font": {
+                                              "FontName": "Lucida Console",
+                                              "Bold": true,
+                                              "Italic": true,
+                                              "Underlined": false,
+                                              "StrikeThrough": false,
+                                              "FontSize": 200,
+                                              "Spacing": 0
+                                          },
+                                          "Value": "Test annotation",
+                                          "Location": {
+                                              "Left": 100,
+                                              "Top": 100,
+                                              "Width": 1500,
+                                              "Height": 500
+                                          },
+                                          "Color": "Black",
+                                          "Rotation": 0,
+                                          "Transparent": false,
+                                          "StrokeWidth": 50
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+      ]
+  }
+  
+   ```
+  
+  It contains a single `Annotations` array that stores information about annotations that will be added. In this example, there is only one annotation.
+  
+  - Annotations (array): An array that specifies information about the annotations that will be added to a document. In this example, there is only one annotation being added.
+  - PageNumber (integer): The zero-based index of the page where the annotation is to be added.
+  - SectionNumber (integer): The zero-based index of the section of the page where the annotation is to be added.
+  - AnnotationsPlacement (object): An object that specifies the placement of the annotation on the page.
+  - Items (array): An array that contains one or more items that specify the placement of the annotation.
+  - $type (string): The type of annotation to be added. In this case, it should be set to "Annotation".
+  - Layer(array): An array that contains one or more layers of annotations.
+  - Id (string): The identifier of the layer.
+  - Items (array): An array that contains one or more items that represent the annotation to be added to the layer.
+  - $type (string): The type of the annotation item. In this case, it should be set to "TextEntry".
+  - Font (object): An object that specifies the font properties of the text to be added.
+  - FontName (string): The name of the font to be used.
+  - Bold (boolean): Whether the text should be bold or not.
+  - Italic (boolean): Whether the text should be italic or not.
+  - Underlined (boolean): Whether the text should be underlined or not.
+  - StrikeThrough (boolean): Whether the text should have a strikethrough line or not.
+  - FontSize (integer): The size of the font to be used.
+  - Spacing (integer): The spacing between the letters in the text.
+  - Value (string): The text to be added to the document.
+  - Location (object): An object that specifies the location and size of the text on the page.
+  - Left (integer): The distance, in pixels, from the left edge of the page where the text should be added.
+  - Top (integer): The distance, in pixels, from the top edge of the page where the text should be added.
+  - Width (integer): The width, in pixels, of the text.
+  - Height (integer): The height, in pixels, of the text.
+  - Color (string): The color of the text to be added, specified in HTML-style hex format (e.g. #000000 for black).
+  - Rotation(integer): The rotation of the text, in degrees.
+  - Transparent (boolean): Whether the text should be transparent or not.
+  - StrokeWidth (integer): The width, in pixels, of the stroke.
+      
+  
+  ### Response
+  
+  The response to the request will have a status code of 200, indicating a successful operation. The response body will contain the added annotation in the following format:
+  
+  ``` json
+  {
+    "Annotations": [
+      {
+        "Annotation": [
+          {
+            "Items": [
+              {
+                "$type": "",
+                "PngData": "",
+                "DpiX": 0,
+                "DpiY": 0,
+                "Location": {
+                  "Left": 0,
+                  "Top": 0,
+                  "Width": 0,
+                  "Height": 0
+                },
+                "HeadFont": {
+                  "FontName": "",
+                  "Bold": true,
+                  "Italic": true,
+                  "Underlined": true,
+                  "StrikeThrough": true,
+                  "FontSize": 0,
+                  "Spacing": 0
+                },
+                "Signature": "",
+                "UserName": "",
+                "Visible": true,
+                "Frame": true,
+                "ShowUser": true,
+                "ShowDate": true,
+                "ShowTime": true,
+                "Created": {
+                  "User": "",
+                  "Time": ""
+                },
+                "Color": "",
+                "Rotation": 0,
+                "Transparent": true,
+                "StrokeWidth": 0,
+                "Id": ""
+              }
+            ],
+            "Id": 0
+          }
+        ],
+        "SectionNumber": 0,
+        "PageNumber": 0
+      }
+    ]
+  }
+  
+   ```
+  
+  Please note that the response includes the details of the added annotation, such as its items, location, font style, signature, user name, visibility, and more. The specific values for these properties will depend on the data provided in the request.
+  
+  Make sure to include all the necessary information and parameters in your request to successfully add an annotation to a document in the specified file cabinet.
+}

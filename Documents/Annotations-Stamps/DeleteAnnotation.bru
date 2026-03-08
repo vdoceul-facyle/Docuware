@@ -1,0 +1,97 @@
+meta {
+  name: DeleteAnnotation
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Annotation
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "Annotations": [
+          {
+              "PageNumber": 0,
+              "SectionNumber": 0,
+              "AnnotationsPlacement": {
+                  "Items": [
+                      {
+                          "$type": "Annotation",
+                          "Layer": [
+                              {
+                                  "Id": "1",
+                                  "Items": [
+                                      {
+                                          "$type": "PolyLineEntry",
+                                          "Stroke": {
+                                              "Point": [
+                                                  {
+                                                      "X": 100,
+                                                      "Y": 2600
+                                                  },
+                                                  {
+                                                      "X": 1600,
+                                                      "Y": 2700
+                                                  },
+                                                  {
+                                                      "X": 100,
+                                                      "Y": 2800
+                                                  },
+                                                  {
+                                                      "X": 1600,
+                                                      "Y": 2900
+                                                  },
+                                                  {
+                                                      "X": 100,
+                                                      "Y": 3000
+                                                  }
+                                              ],
+                                              "_do_not_use": false
+                                          },
+                                          "Color": "Chocolate",
+                                          "Rotation": 0,
+                                          "Transparent": false,
+                                          "StrokeWidth": 3
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to add an annotation to a specific document within a file cabinet. The HTTP POST request should be made to the following URL: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Annotation`.
+  
+  ### Request Parameters
+  
+  The request should include the following parameters:
+  
+  - `ServerUrl`: The URL of the server hosting the file cabinet.
+  - `Platform`: The platform on which the file cabinet is hosted.
+  - `FileCabinetId`: The ID of the file cabinet containing the document.
+  - `DocumentId`: The ID of the document.
+      
+  
+  The request should include the necessary parameters and data required to deletethe annotation. Please refer to the API documentation for the specific request parameters and their descriptions.
+  
+  ### Response
+  
+  Upon successful execution of the request, the API will return a response with a status code of 200. The response will contain the details of the created annotation in JSON format. Here is an example of the response:
+}

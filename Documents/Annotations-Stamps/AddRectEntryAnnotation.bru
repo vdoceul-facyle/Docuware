@@ -1,0 +1,199 @@
+meta {
+  name: AddRectEntryAnnotation
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Annotation
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "Annotations": [
+          {
+              "PageNumber": 0,
+              "SectionNumber": 0,
+              "AnnotationsPlacement": {
+                  "Items": [
+                      {
+                          "$type": "Annotation",
+                          "Layer": [
+                              {
+                                  "Id": "1",
+                                  "Items": [
+                                      {
+                                          "$type": "RectEntry",
+                                          "Location": {
+                                              "Left": 100,
+                                              "Top": 600,
+                                              "Width": 1500,
+                                              "Height": 500
+                                          },
+                                          "Filled": true,
+                                          "Ellipse": false,
+                                          "Color": "Bisque",
+                                          "Rotation": 0,
+                                          "Transparent": false,
+                                          "StrokeWidth": 3
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to add an annotation to a specific document in a file cabinet. The HTTP POST request should be made to the following URL: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Annotation`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - `ServerUrl`: The URL of the server hosting the file cabinet.
+  - `Platform`: The platform on which the file cabinet is hosted.
+  - `FileCabinetId`: The ID of the file cabinet containing the document.
+  - `DocumentId`: The ID of the document.
+      
+  
+  The request body needs to contain an annotation object in this format:
+  
+  ``` json
+  {
+      "Annotations": [
+          {
+              "PageNumber": 0,
+              "SectionNumber": 0,
+              "AnnotationsPlacement": {
+                  "Items": [
+                      {
+                          "$type": "Annotation",
+                          "Layer": [
+                              {
+                                  "Id": "1",
+                                  "Items": [
+                                      {
+                                          "$type": "RectEntry",
+                                          "Location": {
+                                              "Left": 100,
+                                              "Top": 600,
+                                              "Width": 1500,
+                                              "Height": 500
+                                          },
+                                          "Filled": true,
+                                          "Ellipse": false,
+                                          "Color": "Bisque",
+                                          "Rotation": 0,
+                                          "Transparent": false,
+                                          "StrokeWidth": 3
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+      ]
+  }
+  
+   ```
+  
+  It contains a single `Annotations` array that stores information about annotations that will be added. In this example, there is only one annotation.
+  
+  - "Annotations" is an array that specifies information about the annotations that will be added to the document. In this example, there is only one annotation being added.
+  - "PageNumber" specifies the page number of the document where the annotation will be placed. In this case, it is 0 (the first page).
+  - "SectionNumber" specifies the section of the document where the annotation will be placed. In this example, it is 0 (the first section).
+  - "AnnotationsPlacement" is an object that specifies the placement of the annotation on a document.
+  - "Items" is an array that contains information about the annotation being placed. In this example, there is only one item.
+  - "$type" specifies the type of annotation being used. In this case, it is a "RectEntry".
+  - "Location" is an object describing the rectangle's location and dimensions. "Left" and "Top" specify the position of the top-left corner of the rectangle, while "Width" and "Height" specify the dimensions of the rectangle.
+  - "Filled" is a boolean flag that, when set to true, specifies that the rectangle should be filled. If set to false, only the outline of the rectangle will be visible.
+  - "Ellipse" is a boolean flag that specifies whether the rectangle should be an ellipse (true) or a regular rectangle (false).
+  - "Color" is a string specifying the color fill or outline of the rectangle. In this case, it is set to "Bisque".
+  - "Rotation" is a number that describes how many degrees clockwise the rectangle should be rotated.
+  - "Transparent" is a boolean flag that, when set to true, makes the rectangle transparent.
+  - "StrokeWidth" specifies the width of the line used to draw the rectangle.  
+      After making the request, the server will return a response with a status code of 200 if the annotation was successfully added. The response body will contain the details of the added annotation in JSON format.
+      
+  
+  ### Response
+  
+  The response from the last execution of this request had a status code of 200 and returned a JSON object with the following structure:
+  
+  ``` json
+  {
+      "Annotations": [
+          {
+              "Annotation": [
+                  {
+                      "Items": [
+                          {
+                              "$type": "",
+                              "PngData": "",
+                              "DpiX": 0,
+                              "DpiY": 0,
+                              "Location": {
+                                  "Left": 0,
+                                  "Top": 0,
+                                  "Width": 0,
+                                  "Height": 0
+                              },
+                              "HeadFont": {
+                                  "FontName": "",
+                                  "Bold": true,
+                                  "Italic": true,
+                                  "Underlined": true,
+                                  "StrikeThrough": true,
+                                  "FontSize": 0,
+                                  "Spacing": 0
+                              },
+                              "Signature": "",
+                              "UserName": "",
+                              "Visible": true,
+                              "Frame": true,
+                              "ShowUser": true,
+                              "ShowDate": true,
+                              "ShowTime": true,
+                              "Created": {
+                                  "User": "",
+                                  "Time": ""
+                              },
+                              "Color": "",
+                              "Rotation": 0,
+                              "Transparent": true,
+                              "StrokeWidth": 0,
+                              "Id": ""
+                          }
+                      ],
+                      "Id": 0
+                  }
+              ],
+              "SectionNumber": 0,
+              "PageNumber": 0
+          }
+      ]
+  }
+  
+   ```
+  
+  Please note that the response contains an array of `Annotations`, each of which has an `Annotation` object. Within the `Annotation` object, there is an array of `Items` representing the individual annotations added to the document. Each `Item` has various properties such as `$type`, `PngData`, `DpiX`, `DpiY`, `Location`, `HeadFont`, `Signature`, `UserName`, `Visible`, `Frame`, `ShowUser`, `ShowDate`, `ShowTime`, `Created`, `Color`, `Rotation`, `Transparent`, `StrokeWidth`, and `Id`.
+  
+  Feel free to use this endpoint to add annotations to documents in your file cabinet.
+}

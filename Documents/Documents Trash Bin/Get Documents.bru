@@ -1,0 +1,145 @@
+meta {
+  name: Get Documents
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/TrashBin/Query
+  body: json
+  auth: inherit
+}
+
+headers {
+  accept: application/vnd.docuware.platform.documentstable+json, application/json
+  content-type: application/json
+}
+
+body:json {
+  {
+      "CompleteCondition": null,
+      "Condition": [],
+      "SortOrder": [
+          {
+              "Field": "DELETEDATETIME",
+              "Direction": "Desc"
+          }
+      ],
+      "ForceRefresh": true,
+      "Operation": "And",
+      "AdditionalResultFields": [],
+      "Start": 0,
+      "Count": 100,
+      "IncludeSuggestions": false
+  }
+}
+
+script:post-response {
+  var response = res.getBody();
+  bru.setEnvVar("DeletedDocumentId", response.Rows[0][0])
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP POST request is used to query the Trash Bin on the specified platform. The request is sent to the endpoint `{{ServerUrl}}/{{Platform}}/TrashBin/Query`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "CompleteCondition": null,
+      "Condition": [],
+      "SortOrder": [
+          {
+              "Field": "DELETEDATETIME",
+              "Direction": "Desc"
+          }
+      ],
+      "ForceRefresh": true,
+      "Operation": "And",
+      "AdditionalResultFields": [],
+      "Start": 0,
+      "Count": 100,
+      "IncludeSuggestions": false
+  }
+  
+   ```
+  
+  This is a JSON request body used to query the Trash Bin in DocuWare through the {{ServerUrl}}/{{Platform}}/TrashBin/Query endpoint. It includes the following key-value pairs:
+  
+  - "CompleteCondition": A null value indicating that there is no complete condition specified.
+  - "Condition": An empty array that specifies the conditions that the documents in the Trash Bin must meet in order to be included in the results. In this case, there are no conditions specified.
+  - "SortOrder": An array that specifies the order in which the results should be sorted. The results will be sorted first by the DELETEDATETIME field in descending order (most recent first).
+  - "Field": A string value representing the name of the field to sort by. In this case, "Field" is set to "DELETEDATETIME".
+  - "Direction": A string value representing the direction of the sort. In this case, "Direction" is set to "Desc" for descending order.
+  - "ForceRefresh": A boolean value that indicates whether the server should ignore cached data and perform a fresh search. In this example, it is set to true to force a refresh.
+  - "Operation": A string value that specifies how the conditions specified in "Condition" should be combined. In this example, it is set to "And", indicating a logical AND operation.
+  - "AdditionalResultFields": An empty array that specifies additional document fields that should be included in the results. In this example, there are no additional result fields specified.
+  - "Start": A numeric value representing the index of the first result to return. In this example, it is set to 0 to begin with the first result.
+  - "Count": A numeric value representing the maximum number of results to return. In this example, it is set to 100 to limit the results to 100.
+  - "IncludeSuggestions": A boolean value that indicates whether the server should include suggestions for the query. In this example, it is set to false to exclude suggestions.
+      
+  
+  ### Response
+  
+  The response for the execution of this request has a status code of 200, indicating a successful response. The response body includs the following information:
+  
+  - `TimeStamp`: The timestamp of the response.
+  - `Count`: An object containing information about the count of items in the Trash Bin.
+      - `HasMore`: A boolean value indicating if there are more items in the Trash Bin.
+      - `ExceedLimit`: A boolean value indicating if the count of items exceeds a limit.
+      - `Value`: The count value of items in the Trash Bin.
+  - `Headers`: An array of objects representing the headers of the response.
+      - `FieldName`: The name of the header field.
+      - `Type`: The type of the header.
+      - `Label`: The label of the header.
+  - `Rows`: An array containing the rows of data returned by the query. Each row is represented as an array of values.
+  - `Links`: An array of objects representing links related to the response.
+      - `rel`: The relationship of the link.
+      - `href`: The URL of the link.
+      - `type`: The type of the link.
+  
+  Here is an example response for this request:
+  
+  ```
+  {
+      "TimeStamp": "",
+      "Count": {
+          "HasMore": true,
+          "ExceedLimit": true,
+          "Value": 0
+      },
+      "Headers": [
+          {
+              "FieldName": "",
+              "Type": "",
+              "Label": ""
+          }
+      ],
+      "Rows": [
+          [""]
+      ],
+      "Links": [
+          {
+              "rel": "",
+              "href": "",
+              "type": null
+          }
+      ]
+  }
+  
+   ```
+  
+  Please note that the actual values in the response may vary and the example provided here is for illustrative purposes only.
+}

@@ -1,0 +1,193 @@
+meta {
+  name: Search for Documents in a Single File Cabinet
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Query/DialogExpression?Count=2&Fields=DOCUMENT_TYPE&SortOrder=DOCUMENT_TYPE+Asc&DialogId={{SearchDialogId}}
+  body: json
+  auth: inherit
+}
+
+params:query {
+  Count: 2
+  Fields: DOCUMENT_TYPE
+  SortOrder: DOCUMENT_TYPE+Asc
+  DialogId: {{SearchDialogId}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "Condition": [
+          {
+              "DBName": "{{DocumentTypeField}}",
+              "Value": [
+                  "{{DocumentTypeValue}}"
+              ]
+          },
+          {
+              "DBName": "DWSTOREDATETIME",
+              "Value": [
+                  "2010-01-01",
+                  "{{CurrentDate}}"
+              ]
+          }
+      ],
+      "Operation": "And"
+  }
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("SearchDialogId") !== undefined && bru.getEnvVar("SearchDialogId") !== null) === false || bru.getEnvVar("SearchDialogId") === "") {        
+          throw new Error("SearchDialogId is empty or does not exist. Please ensure it exists and run the 'Get All Dialogs' request.");
+  }
+  
+  var moment = require("moment");
+  bru.setEnvVar('CurrentDate', moment().format("YYYY-MM-DD"));
+}
+
+script:post-response {
+  const response = res.getBody();
+  const selectedDocument = response.Items[0];
+  bru.setEnvVar("DocumentId", selectedDocument.Id);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to query a specific file cabinet in the system and retrieve information about the documents stored within it. The request is an HTTP POST request sent to the server URL, with the specific platform and file cabinet ID provided in the URL path. The query is performed using a dialog expression, which can be customized to filter and sort the results.
+  
+  ### Request Parameters
+  
+  To execute the query, you need to provide the following parameters in the request URL:
+  
+  - Count: Specifies the maximum number of results to return. In the last execution, the value was set to 2.
+  - Fields: Specifies the fields to include in the response. Only the DOCUMENT_TYPE field was included.
+      
+  - SortOrder: Specifies the sorting order for the results. The results are sorted by DOCUMENT_TYPE in ascending order.
+      
+  
+  Additionally, you need to provide the DialogId parameter in the URL, which is used to identify the specific dialog to use for the query. This value should be replaced with the actual search dialog ID.
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+   "Condition":[ {"DBName":"COMPANY_NAME", "Value":["US-Steel"]},
+                 {"DBName":"DOCUMENT_DATE", "Value":["2010-03-01", "2010-03-30"]}
+               ],
+   "Operation":"Or"
+  }
+  
+   ```
+  
+  This object specifies the search criteria to be used when executing the search dialog. Here are the details for each field in the object:
+  
+  - "Condition" is an array of objects that specifies the search criteria to be used for the search dialog. Each object in the array represents a separate search condition, and contains the following fields:
+  - "DBName" is a string that represents the name of the database field being searched.
+  - "Value" is an array of strings that represents the search value(s) to be used for the specified database field. Note that multiple search values provided for a single database field are interpreted as an OR operation.
+  - "Operation" is a string that specifies the boolean operation to be used when evaluating the search conditions in the "Condition" array. In this case, the value "Or" indicates that the search dialog should return results that match any of the specified search conditions.  
+      Note that the specific fields used in the "Condition" array will depend on the fields available in the database being searched, as well as the specific search dialog being used.
+      
+  
+  ### Response
+  
+  ```
+  The response from the server will have a status code of 200 if the request was successful. The response body will contain the following information:
+  
+   ```
+  
+  - `Count`: Provides information about the total number of results. It indicats that there are more results available (`HasMore` is true) and that the result count exceeds the specified limit (`ExceedLimit` is true).
+      
+  - `Items`: An array of objects representing the documents matching the query criteria. Each object contains information about the document, such as the file cabinet ID, fields, flags indicating various properties of the document, links to related resources, sections, content type, page count, and version status.
+  - `Links`: An array of objects representing links to related resources.
+  - `TimeStamp`: Indicates the timestamp of the response.
+      
+  
+  Please note that the specific values in the response have been omitted to protect sensitive information. Make sure to replace the placeholder values in the request URL with the appropriate values for your system.
+  
+  Example request:
+  
+  ```
+  POST {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Query/DialogExpression?Count=2&Fields=DOCUMENT_TYPE&SortOrder=DOCUMENT_TYPE+Asc&DialogId={{SearchDialogId}}
+  
+   ```
+  
+  Example response:
+  
+  ```
+  Status: 200
+  {
+      "Count": {
+          "HasMore": true,
+          "ExceedLimit": true,
+          "Value": 0
+      },
+      "Items": [
+          {
+              "FileCabinetId": "",
+              "Fields": [
+                  {
+                      "SystemField": true,
+                      "FieldName": "",
+                      "FieldLabel": "",
+                      "IsNull": true,
+                      "ReadOnly": true,
+                      "Item": 0,
+                      "ItemElementName": ""
+                  }
+              ],
+              "Flags": {
+                  "IsCold": true,
+                  "IsDBRecord": true,
+                  "IsCheckedOut": true,
+                  "IsCopyRightProtected": true,
+                  "IsVoiceAvailable": true,
+                  "HasAppendedDocuments": true,
+                  "IsProtected": true,
+                  "IsDeleted": true,
+                  "IsEmail": true
+              },
+              "Links": [
+                  {
+                      "rel": "",
+                      "href": ""
+                  }
+              ],
+              "Sections": [],
+              "ContentType": "",
+              "HaveMoreTotalPages": true,
+              "HasTextAnnotation": true,
+              "HasXmlDigitalSignatures": true,
+              "AnnotationsPreview": true,
+              "TotalPages": 0,
+              "Id": 0,
+              "Title": "",
+              "LastModified": "",
+              "LastModifiedSpecified": true,
+              "CreatedAt": "",
+              "CreatedAtSpecified": true,
+              "FileSize": 0,
+              "SectionCount": 0,
+              "IntellixTrust": "",
+              "VersionStatus": ""
+          }
+      ],
+      "Links": [
+          {
+              "rel": "",
+              "href": ""
+          }
+      ],
+      "TimeStamp": ""
+  }
+  
+   ```
+}

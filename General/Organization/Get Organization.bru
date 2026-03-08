@@ -1,0 +1,62 @@
+meta {
+  name: Get Organization
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Organizations
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP GET request is used to retrieve a list of organizations from the server. The request should be made to the following endpoint: `{{ServerUrl}}/{{Platform}}/Organizations`.
+  
+  ### Request Parameters
+  
+  This request does not require any specific parameters to be included in the URL or body.
+  
+  ### Response
+  
+  The response to this request will have a status code of 200. The body of the response will be in JSON format and will contain an array of organizations. Each organization object will have the following properties:
+  
+  - `Links`: An array of links associated with the organization. Each link object will have a `rel` (relation) and `href` (URL) property.
+  - `Name`: The name of the organization.
+  - `Id`: The unique identifier of the organization.
+  - `Guid`: The globally unique identifier (GUID) of the organization.
+      
+  
+  ### Example Response
+  
+  Here is an example response for this request:
+  
+  ```
+  {
+    "Organization": [
+      {
+        "Links": [
+          {
+            "rel": "",
+            "href": ""
+          }
+        ],
+        "Name": "",
+        "Id": "",
+        "Guid": ""
+      }
+    ]
+  }
+  
+   ```
+  
+  Please note that the actual response may contain different values for the `Links`, `Name`, `Id`, and `Guid` properties.
+}

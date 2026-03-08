@@ -1,0 +1,22 @@
+meta {
+  name: Update Index Values
+  seq: 1
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("FileCabinetId") !== undefined && bru.getEnvVar("FileCabinetId") !== null) === false || bru.getEnvVar("FileCabinetId") === "") {        
+          throw new Error("FileCabinetId is empty or does not exist. Please ensure it exists and run the 'Get All File Cabinets and Document Trays' request.");
+  }
+  
+  if ((bru.getEnvVar("DocumentId") !== undefined && bru.getEnvVar("DocumentId") !== null) === false || bru.getEnvVar("DocumentId") === "") {        
+          throw new Error("DocumentId is empty or does not exist. Please ensure it exists and run the 'Get Documetns from a File Cabinet' request.");
+  }
+}
+
+docs {
+  This folder provides examples of requests that update index values.
+}

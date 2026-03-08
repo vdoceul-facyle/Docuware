@@ -1,0 +1,141 @@
+meta {
+  name: Create Data Record & Upload File Using Store Dialog
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents?StoreDialogId={{StoreDialogId}}
+  body: multipartForm
+  auth: inherit
+}
+
+params:query {
+  StoreDialogId: {{StoreDialogId}}
+}
+
+headers {
+  Content-Type: multipart/form-data
+  X-File-ModifiedDate: 2020-08-26T00:00:00.000Z
+  Accept: application/json
+}
+
+body:multipart-form {
+  Document: @file(Index.json)
+  File[]: @file(DocuWare.postman_collection.json)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP POST request is used to add a document to a specific file cabinet in the system. The request should be made to the endpoint `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents?StoreDialogId={{StoreDialogId}}`.
+  
+  The response of the execution has a status code of 200, indicating a successful request. The response body includes information about the newly added document, such as the file cabinet ID, fields, flags, version, links, sections, content type, and more.
+  
+  Here is an example of a response body for this request:
+  
+  ```
+  {
+      "FileCabinetId": "",
+      "Fields": [
+          {
+              "SystemField": true,
+              "FieldName": "",
+              "FieldLabel": "",
+              "IsNull": true,
+              "ReadOnly": true,
+              "Item": 0,
+              "ItemElementName": ""
+          }
+      ],
+      "Flags": {
+          "IsCold": true,
+          "IsDBRecord": true,
+          "IsCheckedOut": true,
+          "IsCopyRightProtected": true,
+          "IsVoiceAvailable": true,
+          "HasAppendedDocuments": true,
+          "IsProtected": true,
+          "IsDeleted": true,
+          "IsEmail": true
+      },
+      "Version": {
+          "Major": 0,
+          "Minor": 0
+      },
+      "Links": [
+          {
+              "rel": "",
+              "href": ""
+          }
+      ],
+      "Sections": [
+          {
+              "SignatureStatus": [""],
+              "Pages": {
+                  "Page": []
+              },
+              "Thumbnails": {
+                  "Page": []
+              },
+              "Links": [
+                  {
+                      "rel": "",
+                      "href": ""
+                  }
+              ],
+              "Id": "",
+              "ContentType": "",
+              "HaveMorePages": true,
+              "PageCount": 0,
+              "FileSize": 0,
+              "OriginalFileName": "",
+              "ContentModified": "",
+              "HasTextAnnotation": true,
+              "AnnotationsPreview": true
+          }
+      ],
+      "ContentType": "",
+      "HaveMoreTotalPages": true,
+      "HasTextAnnotation": true,
+      "HasXmlDigitalSignatures": true,
+      "AnnotationsPreview": true,
+      "TotalPages": 0,
+      "Id": 0,
+      "Title": "",
+      "LastModified": "",
+      "LastModifiedSpecified": true,
+      "CreatedAt": "",
+      "CreatedAtSpecified": true,
+      "FileSize": 0,
+      "SectionCount": 0,
+      "IntellixTrust": "",
+      "VersionStatus": ""
+  }
+  
+   ```
+  
+  Please note that the response example provided above may not contain actual values for certain properties, such as file names, timestamps, or IDs. These values may vary based on the specific document being added.
+  
+  File Formats
+  
+  Index.json
+  
+  ``` json
+  {
+    "Fields": [
+      {
+        "FieldName": "DOCUMENT_TYPE",
+        "Item": "Test Document Type"
+      },
+      {
+        "FieldName": "COMPANY_NAME",
+        "Item": "Test Company Name"
+      }
+    ]
+  }
+  
+   ```
+}

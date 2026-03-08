@@ -1,0 +1,237 @@
+meta {
+  name: AddPolyLineEntryAnnotation
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Annotation
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "Annotations": [
+          {
+              "PageNumber": 0,
+              "SectionNumber": 0,
+              "AnnotationsPlacement": {
+                  "Items": [
+                      {
+                          "$type": "Annotation",
+                          "Layer": [
+                              {
+                                  "Id": "1",
+                                  "Items": [
+                                      {
+                                          "$type": "PolyLineEntry",
+                                          "Stroke": {
+                                              "Point": [
+                                                  {
+                                                      "X": 100,
+                                                      "Y": 2600
+                                                  },
+                                                  {
+                                                      "X": 1600,
+                                                      "Y": 2700
+                                                  },
+                                                  {
+                                                      "X": 100,
+                                                      "Y": 2800
+                                                  },
+                                                  {
+                                                      "X": 1600,
+                                                      "Y": 2900
+                                                  },
+                                                  {
+                                                      "X": 100,
+                                                      "Y": 3000
+                                                  }
+                                              ],
+                                              "_do_not_use": false
+                                          },
+                                          "Color": "Chocolate",
+                                          "Rotation": 0,
+                                          "Transparent": false,
+                                          "StrokeWidth": 3
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to add an annotation to a specific document in a file cabinet. The annotation can include various properties such as the location, font style, signature, user information, visibility, and more.
+  
+  To add an annotation, make a POST request to the following endpoint:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Annotation
+  
+   ```
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - `ServerUrl`: The URL of the server hosting the file cabinet.
+  - `Platform`: The platform on which the file cabinet is hosted.
+  - `FileCabinetId`: The ID of the file cabinet containing the document.
+  - `DocumentId`: The ID of the document.
+      
+  
+  The request body needs to contain an annotation object in this format:
+  
+  ``` json
+  {
+      "Annotations": [
+          {
+              "PageNumber": 0,
+              "SectionNumber": 0,
+              "AnnotationsPlacement": {
+                  "Items": [
+                      {
+                          "$type": "Annotation",
+                          "Layer": [
+                              {
+                                  "Id": "1",
+                                  "Items": [
+                                      {
+                                          "$type": "PolyLineEntry",
+                                          "Stroke": {
+                                              "Point": [
+                                                  {
+                                                      "X": 100,
+                                                      "Y": 2600
+                                                  },
+                                                  {
+                                                      "X": 1600,
+                                                      "Y": 2700
+                                                  },
+                                                  {
+                                                      "X": 100,
+                                                      "Y": 2800
+                                                  },
+                                                  {
+                                                      "X": 1600,
+                                                      "Y": 2900
+                                                  },
+                                                  {
+                                                      "X": 100,
+                                                      "Y": 3000
+                                                  }
+                                              ],
+                                              "_do_not_use": false
+                                          },
+                                          "Color": "Chocolate",
+                                          "Rotation": 0,
+                                          "Transparent": false,
+                                          "StrokeWidth": 3
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+      ]
+  } 
+  
+   ```
+  
+  This object specifies information about a PolyLineEntry annotation and includes an Annotations array that contains information about the annotation being added to a DocuWare document. Here are the details for each field in the object:
+  
+  - "Annotations" is an array that specifies information about the annotations that will be added to the document. In this example, there is only one annotation being added.
+  - "PageNumber" specifies the page number where the annotation will be placed. In this example, it's 0 (the first page).
+  - "SectionNumber" specifies the section of the document where the annotation will be placed. In this example, it's 0 (the first section).
+  - "AnnotationsPlacement" is an object that contains information about the placement of the annotations on a document.
+  - "Items" is an array that contains information about the annotation being placed. In this example, there is only one Annotation object.
+  - "$type" specifies the type of annotation being used. In this case, it is a "PolyLineEntry".
+  - "Stroke" is an object containing an array of points that define the lines of the polyline. "Point" is an array containing objects with "X" and "Y" values for each point in the polyline.
+  - "Color" is a string specifying the color of the polyline being added. In this case, it's "Chocolate".
+  - "Rotation" is a number that describes how many degrees clockwise the polyline should be rotated.
+  - "Transparent" is a boolean flag that, when set to true, makes the polyline transparent.
+  - "StrokeWidth" specifies the width of the line used to draw the polyline.
+      
+  
+  ### Response
+  
+  The response to the request will have a status code of 200 if the annotation is successfully added. The response body will contain the details of the added annotation in JSON format. Here is an example of the response:
+  
+  ``` json
+  {
+    "Annotations": [
+      {
+        "Annotation": [
+          {
+            "Items": [
+              {
+                "$type": "",
+                "PngData": "",
+                "DpiX": 0,
+                "DpiY": 0,
+                "Location": {
+                  "Left": 0,
+                  "Top": 0,
+                  "Width": 0,
+                  "Height": 0
+                },
+                "HeadFont": {
+                  "FontName": "",
+                  "Bold": true,
+                  "Italic": true,
+                  "Underlined": true,
+                  "StrikeThrough": true,
+                  "FontSize": 0,
+                  "Spacing": 0
+                },
+                "Signature": "",
+                "UserName": "",
+                "Visible": true,
+                "Frame": true,
+                "ShowUser": true,
+                "ShowDate": true,
+                "ShowTime": true,
+                "Created": {
+                  "User": "",
+                  "Time": ""
+                },
+                "Color": "",
+                "Rotation": 0,
+                "Transparent": true,
+                "StrokeWidth": 0,
+                "Id": ""
+              }
+            ],
+            "Id": 0
+          }
+        ],
+        "SectionNumber": 0,
+        "PageNumber": 0
+      }
+    ]
+  }
+  
+   ```
+  
+  The response includes an "Annotations" array, which contains the added annotation. Each annotation object has an "Items" array, which includes the properties of the annotation such as the type, PNG data, DPI, location, font style, signature, user name, visibility, frame, and more.
+  
+  Please note that the response example provided here may not include actual values for the properties, as they might be specific to the request made. Make sure to refer to the API documentation for the actual response structure and property details.
+}

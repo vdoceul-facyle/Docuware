@@ -1,0 +1,131 @@
+meta {
+  name: Update Index Values
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Fields
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "Field": [
+          {
+              "FieldName": "{{DocumentTypeField}}",
+              "Item": "{{DocumentTypeValueUpdated}}",
+              "ItemElementName": "String"
+          },
+          {
+              "FieldName": "{{DocumentDateField}}",
+              "Item": "{{CurrentDate}}",
+              "ItemElementName": "DateTime"
+          }
+      ]
+  }
+}
+
+script:pre-request {
+  var moment = require("moment");
+  bru.setEnvVar('CurrentDate', moment().format("YYYY-MM-DD"));
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to update the fields of a specific document in a file cabinet. It uses an HTTP PUT request to the specified URL with the necessary parameters.
+  
+  The request should be made to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Fields
+  
+   ```
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+  - DocumentId: The ID of the document.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Field": [
+          {
+              "FieldName": "DOCUMENT_TYPE",
+              "Item": "Document Type Updated",
+              "ItemElementName": "String"
+          },
+          {
+              "FieldName": "COMPANY_NAME",
+              "Item": "Company Name Updated",
+              "ItemElementName": "String"
+          }
+      ]
+  }
+  
+   ```
+  
+  This object specifies the data to be used when updating fields in DocuWare. Here are the details for each field in the object:
+  
+  - "Field" is an array of objects that represents the field data to be included in the field update. Each object in the array contains the following fields:
+      
+      - "FieldName" is a string that represents the name of the field to be updated.
+          
+      - "Item" is a string that represents the new value to be assigned to the field.
+          
+      - "ItemElementName" is a string that specifies the element name to be used for the field value. In this case, the value "String" indicates that the field value is a simple string.  
+          Note that the specific fields used will depend on the fields available in the document being updated.
+          
+  
+  ### Response
+  
+  The response to this request will have a status code of 200, indicating a successful update. The response body will contain an array of field objects. Each field object represents a field in the document and has the following properties:
+  
+  - `FieldName`: The name of the field.
+  - `FieldLabel`: The label or display name of the field.
+  - `IsNull`: A boolean value indicating whether the field is empty or not.
+  - `ReadOnly`: A boolean value indicating whether the field is read-only or not.
+  - `SystemField`: A boolean value indicating whether the field is a system field or not.
+  - `Item`: The value of the field. Note that this property may vary depending on the field type.
+  - `ItemElementName`: The element name of the field value. This property may also vary depending on the field type.
+      
+  
+  Here is an example response for this request:
+  
+  ``` json
+  {
+      "Field": [
+          {
+              "FieldName": "",
+              "FieldLabel": "",
+              "IsNull": true,
+              "ReadOnly": true,
+              "SystemField": true,
+              "Item": "",
+              "ItemElementName": ""
+          }
+      ]
+  }
+  
+   ```
+  
+  Please note that the actual values of the fields may vary depending on the document and its fields.
+  
+  Make sure to include the necessary parameters in your request to successfully update the fields of a document.
+}

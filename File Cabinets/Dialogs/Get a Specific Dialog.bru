@@ -1,0 +1,120 @@
+meta {
+  name: Get a Specific Dialog
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Dialogs/{{SearchDialogId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("SearchDialogId") !== undefined && bru.getEnvVar("SearchDialogId") !== null) === false || bru.getEnvVar("SearchDialogId") === "") {        
+          throw new Error("SearchDialogId is empty or does not exist. Please ensure it exists and run the 'Get All Dialogs' request.");
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  
+  This HTTP GET request is used to retrieve information about a specific dialog in a file cabinet. The request URL should be in the format: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Dialogs/{{SearchDialogId}}`.
+  
+  The response to this request will contain details about the fields in the dialog, the query used to retrieve data, and other properties related to the dialog.
+  
+  Here is an example response for this request:
+  
+  ```json
+  {
+      "Fields": [
+          {
+              "Links": [
+                  {
+                      "rel": "",
+                      "href": ""
+                  }
+              ],
+              "DBFieldName": "",
+              "DlgLabel": "",
+              "DWFieldType": "",
+              "Locked": true,
+              "ReadOnly": true,
+              "NotEmpty": true,
+              "Visible": true,
+              "Length": 0,
+              "Precision": 0,
+              "AllowExtendedSearch": true,
+              "UsedAsDocumentName": true,
+              "IsHierarchy": true
+          }
+      ],
+      "Query": {
+          "ForceRefresh": true,
+          "Expression": "",
+          "Fields": [""],
+          "SortOrder": [
+              {
+                  "Field": "",
+                  "Direction": ""
+              }
+          ],
+          "Links": [
+              {
+                  "rel": "",
+                  "href": ""
+              }
+          ]
+      },
+      "Properties": {
+          "$type": "",
+          "LogicalOperator": {
+              "DefaultOperator": "",
+              "Show": true
+          }
+      },
+      "Links": [
+          {
+              "rel": "",
+              "href": ""
+          }
+      ],
+      "Id": "",
+      "FileCabinetId": "",
+      "FileCabinetName": "",
+      "DisplayName": "",
+      "IsForMobile": true,
+      "AssignedDialogId": "",
+      "Color": "",
+      "IsDefault": true,
+      "Type": ""
+  }
+  ```
+  
+  The response contains the following properties:
+  
+  - `Fields`: An array of objects representing the fields in the dialog. Each field object contains information such as the field name, label, type, visibility, and other attributes.
+  - `Query`: An object representing the query used to retrieve data for the dialog. It includes properties like force refresh, expression, fields to include, sort order, and links.
+  - `Properties`: An object representing additional properties related to the dialog. It includes the type, logical operator, and other custom properties.
+  - `Links`: An array of objects representing links related to the dialog.
+  - `Id`: The unique identifier of the dialog.
+  - `FileCabinetId`: The unique identifier of the file cabinet to which the dialog belongs.
+  - `FileCabinetName`: The name of the file cabinet.
+  - `DisplayName`: The display name of the dialog.
+  - `IsForMobile`: A boolean value indicating if the dialog is designed for mobile devices.
+  - `AssignedDialogId`: The unique identifier of the assigned dialog.
+  - `Color`: The color associated with the dialog.
+  - `IsDefault`: A boolean value indicating if the dialog is the default dialog.
+  - `Type`: The type of the dialog.
+  
+  Please note that the actual values for some properties have been omitted for security reasons.
+  
+}

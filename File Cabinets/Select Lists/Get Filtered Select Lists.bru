@@ -1,0 +1,112 @@
+meta {
+  name: Get Filtered Select Lists
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Query/SelectListExpression?DialogId={{SearchDialogId}}&FieldName=DOCUMENT_TYPE
+  body: json
+  auth: inherit
+}
+
+params:query {
+  DialogId: {{SearchDialogId}}
+  FieldName: DOCUMENT_TYPE
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "ValuePrefix": "",
+    "Limit": 100,
+    "Typed": true,
+    "ExcludeExternal": true,
+    "DialogExpression": {
+      "Operation": "And",
+      "Condition": [
+        {
+          "DBName": "DOCUMENT_TYPE",
+          "Value": [
+            "\"DocuWare\""
+          ]
+        }
+      ]
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP POST request is used to query a list of selected expressions from a specific file cabinet in the platform. The request is sent to the endpoint `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Query/SelectListExpression` with additional query parameters `DialogId` and `FieldName`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+  - SearchDialogId: The ID of the document from which the file should be downloaded.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+    "ValuePrefix": "",
+    "Limit": 100,
+    "Typed": true,
+    "ExcludeExternal": true,
+    "DialogExpression": {
+      "Operation": "And",
+      "Condition": [
+        {
+          "DBName": "DOCUMENT_TYPE",
+          "Value": [
+            "\"DocuWare\""
+          ]
+        }
+      ]
+    }
+  }
+  
+   ```
+  
+  This object specifies the search criteria to be used when querying for a document in DocuWare. Here are the details for each field in the object:  
+  This object specifies the parameters to be used when retrieving filtered select lists from DocuWare. Here are the details for each field in the object:
+  
+  - "ValuePrefix" is a string that allows you to specify a prefix that the select list items must start with. For example, if "ValuePrefix" is set to "A", only select list items that start with the letter "A" will be returned.
+  - "Limit" is an integer that specifies the maximum number of select list items to return.
+  - "Typed" is a boolean flag that indicates whether to return select list values as pre-typed strings.
+  - "ExcludeExternal" is a boolean flag that indicates whether to exclude external select lists from the result set.
+  - "DialogExpression" is an object that specifies the data source and search criteria to be used for the select list. Here are the details for each field in the object:
+  - "Operation" is a string that specifies the boolean operation to be used when evaluating the search conditions in the "Condition" array. In this case, the value "And" indicates that the query should return results that match all of the specified search conditions.
+  - "Condition" is an array of objects that specifies the search conditions to be used for the select list. Each object in the array represents a separate search condition, and contains the following fields:
+  - "DBName" is a string that represents the name of the database field being searched.
+  - "Value" is an array of strings that represents the search value(s) to be used for the specified database field.  
+      Note that the specific fields used in the "Condition" array will depend on the fields available in the database being searched.
+      
+  
+  ### Response
+  
+  The execution of this request returns a response with a status code of 200. The response body is as follows:
+  
+  ``` json
+  {
+      "TypedValue": []
+  }
+  
+   ```
+  
+  The `TypedValue` property in the response body is an array that represents the list of selected expressions returned by the query. In this case, the array is empty, indicating that no expressions were found matching the search criteria.
+  
+  Please note that the actual values for `{{ServerUrl}}`, `{{Platform}}`, `{{FileCabinetId}}`, and `{{SearchDialogId}}` should be provided when making the request.
+}

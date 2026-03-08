@@ -1,0 +1,342 @@
+meta {
+  name: Update Table Field Values
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Fields
+  body: text
+  auth: inherit
+}
+
+headers {
+  Accept: application/json, text/javascript, */*; q=0.01
+  Content-Type: application/vnd.docuware.platform.documentfieldsinfo+json
+  X-Requested-With: XMLHttpRequest
+}
+
+body:text {
+  {
+      "Field": [
+          {
+              "FieldName": "TEST",
+              "ReadOnly": false,
+              "SystemField": false,
+              "ItemElementName": "Table",
+              "PointAndShootInfo": null,
+              "IsAutoNumber": false,
+              "IsNull": false,
+              "Item": {
+                  "$type": "DocumentIndexFieldTable",
+                  "Row": [
+                      {
+                          "ColumnValue": [
+                              {
+                                  "FieldName": "FELD__NAME",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "test",
+                                  "FieldValue": "test"
+                              },
+                              {
+                                  "FieldName": "TEST_TEST",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "123",
+                                  "FieldValue": "123"
+                              }
+                          ]
+                      },
+                      {
+                          "ColumnValue": [
+                              {
+                                  "FieldName": "FIELD__NAME",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "test2",
+                                  "FieldValue": "test2"
+                              },
+                              {
+                                  "FieldName": "TEST_TEST",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "456",
+                                  "FieldValue": "456"
+                              }
+                          ]
+                      }
+                  ]
+              },
+              "FieldValue": {
+                  "Row": [
+                      {
+                          "ColumnValue": [
+                              {
+                                  "FieldName": "FIELD__NAME",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "test",
+                                  "FieldValue": "test"
+                              },
+                              {
+                                  "FieldName": "TEST_TEST",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "123",
+                                  "FieldValue": "123"
+                              }
+                          ]
+                      },
+                      {
+                          "ColumnValue": [
+                              {
+                                  "FieldName": "FIELD__NAME",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "test2",
+                                  "FieldValue": "test2"
+                              },
+                              {
+                                  "FieldName": "TEST_TEST",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "456",
+                                  "FieldValue": "456"
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+      ],
+      "DialogId": "{{IndexDialogId}}",
+      "NormalizeCoordinates": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP PUT request is used to update the fields of a document in a specific file cabinet. The request should be made to the endpoint `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/Fields`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+  - DocumentId: The ID of the document.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Field": [
+          {
+              "FieldName": "TEST",
+              "ReadOnly": false,
+              "SystemField": false,
+              "ItemElementName": "Table",
+              "PointAndShootInfo": null,
+              "IsAutoNumber": false,
+              "IsNull": false,
+              "Item": {
+                  "$type": "DocumentIndexFieldTable",
+                  "Row": [
+                      {
+                          "ColumnValue": [
+                              {
+                                  "FieldName": "FELD__NAME",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "test",
+                                  "FieldValue": "test"
+                              },
+                              {
+                                  "FieldName": "TEST_TEST",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "123",
+                                  "FieldValue": "123"
+                              }
+                          ]
+                      },
+                      {
+                          "ColumnValue": [
+                              {
+                                  "FieldName": "FELD__NAME",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "test2",
+                                  "FieldValue": "test2"
+                              },
+                              {
+                                  "FieldName": "TEST_TEST",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "456",
+                                  "FieldValue": "456"
+                              }
+                          ]
+                      }
+                  ]
+              },
+              "FieldValue": {
+                  "Row": [
+                      {
+                          "ColumnValue": [
+                              {
+                                  "FieldName": "FELD__NAME",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "test",
+                                  "FieldValue": "test"
+                              },
+                              {
+                                  "FieldName": "TEST_TEST",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "123",
+                                  "FieldValue": "123"
+                              }
+                          ]
+                      },
+                      {
+                          "ColumnValue": [
+                              {
+                                  "FieldName": "FELD__NAME",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "test2",
+                                  "FieldValue": "test2"
+                              },
+                              {
+                                  "FieldName": "TEST_TEST",
+                                  "ReadOnly": false,
+                                  "SystemField": false,
+                                  "ItemElementName": "string",
+                                  "PointAndShootInfo": null,
+                                  "IsAutoNumber": false,
+                                  "IsNull": false,
+                                  "Item": "456",
+                                  "FieldValue": "456"
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+      ],
+      "DialogId": "{{IndexDialogId}}",
+      "NormalizeCoordinates": true
+  }
+  
+   ```
+  
+  This is a request body in JSON format used to update table fields in DocuWare. It includes the following key-value pairs:
+  
+  - "Field": An array of objects representing the fields to be updated. Each object includes the following properties:
+      
+      - "FieldName": The name of the field to be updated.
+          
+      - "ReadOnly": A boolean value that specifies whether the field is read-only or not.
+          
+      - "SystemField": A boolean value that specifies whether the field is a system field or not.
+          
+      - "ItemElementName": The type of the item being updated, which is "Table" in this case.
+          
+      - "PointAndShootInfo": Not used in this example.
+          
+      - "IsAutoNumber": A boolean value that specifies whether the field is an auto-number field or not.
+          
+      - "IsNull": A boolean value that specifies whether the field is null or not.
+          
+      - "Item": An object that represents the value to be updated. In this case, it is an instance of DocumentIndexFieldTable, which includes an array of rows to be updated.
+          
+      - "FieldValue": An object that represents the value of the field being updated. It includes an array of rows, just like the Item property.
+          
+  - "DialogId": A string value that represents the ID of the index dialog being used to update the fields.
+      
+  - "NormalizeCoordinates": A boolean value that specifies whether the coordinates of objects in the
+      
+  
+  ### Response
+  
+  The last execution of this request returned a response with a status code of 200. The response body contains an array of fields under the key "Field". Each field object in the array has the following properties:
+  
+  - `SystemField`: A boolean indicating whether the field is a system field or not.
+  - `FieldName`: The name of the field.
+  - `FieldLabel`: The label or display name of the field.
+  - `IsNull`: A boolean indicating whether the field value is null or not.
+  - `ReadOnly`: A boolean indicating whether the field is read-only or editable.
+  - `Item`: An integer representing the item associated with the field.
+  - `ItemElementName`: The element name of the item.
+      
+  
+  Please refer to the API documentation for more details on the request payload and any additional parameters required for this endpoint.
+}

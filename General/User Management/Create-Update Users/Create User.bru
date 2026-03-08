@@ -1,0 +1,98 @@
+meta {
+  name: Create User
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/Organization/UserInfo
+  body: text
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/vnd.docuware.platform.createorganizationuser+json
+  Accept: application/json
+}
+
+body:text {
+  {
+      "Name": "Peter Engineering",
+      "DbName": "PENGINE",
+      "Email": "peter@peters-engineering.test",
+      "NetworkId": "",
+      "Password": "YOURPASSWORD"
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+  const requestBody = JSON.parse(request.data);
+  bru.setEnvVar("CreatedUserId", response.Id);
+  bru.setEnvVar("CreatedUserNetworkId", requestBody.NetworkId);
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to add user information to an organization on the specified platform. It is an HTTP POST request to the URL `{{ServerUrl}}/{{Platform}}/Organization/UserInfo`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - `ServerUrl`: The URL of the server hosting the file cabinet.
+  - `Platform`: The platform on which the file cabinet is hosted.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Name": "Peter Engineering",
+      "DbName": "PENGINE",
+      "Email": "peter@peters-engineering.test",
+      "NetworkId": "",
+      "Password": "YOURPASSWORD"
+  }
+  
+   ```
+  
+  This object specifies information about the new user that will be created in DocuWare. Here are the details for each field in the object:
+  
+  - "Name" is a string that represents the name of the new user.
+  - "DbName" is a string that represents the name of the database configured in DocuWare for the new user.
+  - "Email" is a string that represents the email address of the new user.
+  - "NetworkId" is a string that represents the network ID of the new user.
+  - "Password" is a string that represents the password of the new user.  
+      Note that the NetworkId field is optional, and can be left blank if no value is available.
+      
+  
+  ### Response
+  
+  After the execution of this request, the server returns a response with a status code of 200. The response body contains the following information:
+  
+  - `IsHighSecurity`: A boolean value indicating whether the user has high security settings enabled.
+  - `EMail`: The email address of the user.
+  - `DefaultWebBasket`: The default web basket associated with the user.
+  - `OutOfOffice`: An object containing information about the user's out-of-office settings. It includes the following properties:
+      - `IsOutOfOffice`: A boolean value indicating whether the user is currently out of office.
+      - `StartDateTimeSpecified`: A boolean value indicating whether the start date and time for the out-of-office period is specified.
+      - `EndDateTimeSpecified`: A boolean value indicating whether the end date and time for the out-of-office period is specified.
+  - `RegionalSettings`: An object containing regional settings for the user. The specific properties and their values are not provided in the response.
+  - `Links`: An array of objects representing links associated with the user. Each object in the array includes the following properties:
+      - `rel`: The relationship of the link.
+      - `href`: The URL of the link.
+  - `Id`: The unique identifier of the user.
+  - `Name`: The name of the user.
+  - `DBName`: The name of the database associated with the user.
+  - `Active`: A boolean value indicating whether the user is active.
+      
+  
+  Please note that the specific values of certain properties, such as names and email addresses, are not included in the response for privacy reasons.
+  
+  For more details on how to use this API endpoint and the available request parameters, please refer to the API documentation.
+}

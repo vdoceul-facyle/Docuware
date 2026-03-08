@@ -1,0 +1,23 @@
+meta {
+  name: Select Lists
+  seq: 5
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("FileCabinetId") !== undefined && bru.getEnvVar("FileCabinetId") !== null) === false || bru.getEnvVar("FileCabinetId") === "") {        
+          throw new Error("FileCabinetId is empty or does not exist. Please ensure it exists and run the 'Get All File Cabinets and Document Trays' request.");
+  }
+  
+  if ((bru.getEnvVar("SearchDialogId") !== undefined && bru.getEnvVar("SearchDialogId") !== null) === false || bru.getEnvVar("SearchDialogId") === "") {        
+          throw new Error("SearchDialogId is empty or does not exist. Please ensure it exists and run the 'Get All Dialogs' request.");
+  }
+  
+}
+
+docs {
+  This folder provides examples of requests related to retrieving select lists.
+}

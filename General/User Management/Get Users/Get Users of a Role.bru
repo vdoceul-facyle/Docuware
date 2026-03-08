@@ -1,0 +1,63 @@
+meta {
+  name: Get Users of a Role
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Organization/RoleUsers?RoleId=&IncludeGroupUsers=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  RoleId: 
+  IncludeGroupUsers: 
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint makes an HTTP GET request to retrieve the users associated with a specific role in the organization. The request includes the RoleId as a query parameter and an optional parameter IncludeGroupUsers.
+  
+  ### Request Parameters
+  
+  - RoleId (query parameter): The unique identifier of the role for which the associated users are to be retrieved.
+  - IncludeGroupUsers (optional query parameter): Indicates whether to include group users in the response.
+      
+  
+  ### Response
+  
+  Upon a successful execution, the endpoint returns a status code of 200 and a JSON response with an array of User objects. Each User object contains information such as IsHighSecurity, EMail, DefaultWebBasket, OutOfOffice status, Id, Name, DBName, and Active status.
+  
+  Example response:
+  
+  ``` json
+  {
+      "User": [
+          {
+              "IsHighSecurity": true,
+              "EMail": "",
+              "DefaultWebBasket": "",
+              "OutOfOffice": {
+                  "IsOutOfOffice": true,
+                  "StartDateTime": "",
+                  "StartDateTimeSpecified": true,
+                  "EndDateTimeSpecified": true
+              },
+              "Id": "",
+              "Name": "",
+              "DBName": "",
+              "Active": true
+          }
+      ]
+  }
+  
+   ```
+}

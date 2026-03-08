@@ -1,0 +1,132 @@
+meta {
+  name: Check-in a Document from the File System
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/CheckInFromFileSystem
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+body:multipart-form {
+  CheckIn: @file(CheckIn.json)
+  File[]: @file(323+2528c1a3-dd44-4148-a55c-28c9776505cc+DWAX_postman_collection.json)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP POST request is used to check in a document from the file system to a specific file cabinet in the platform. The endpoint URL is `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/CheckInFromFileSystem`.
+  
+  The response received from the execution of this request has a status code of 200, indicating a successful operation. The response body contains information about the checked-in document, including its file cabinet ID, fields, flags, version, links, sections, content type, page count, file size, title, last modified date, creation date, and other details.
+  
+  Here is an example of the response body:
+  
+  ``` json
+  {
+    "FileCabinetId": "",
+    "Fields": [
+      {
+        "SystemField": true,
+        "FieldName": "",
+        "FieldLabel": "",
+        "IsNull": true,
+        "ReadOnly": true,
+        "Item": 0,
+        "ItemElementName": ""
+      }
+    ],
+    "Flags": {
+      "IsCold": true,
+      "IsDBRecord": true,
+      "IsCheckedOut": true,
+      "IsCopyRightProtected": true,
+      "IsVoiceAvailable": true,
+      "HasAppendedDocuments": true,
+      "IsProtected": true,
+      "IsDeleted": true,
+      "IsEmail": true
+    },
+    "Version": {
+      "Major": 0,
+      "Minor": 0
+    },
+    "Links": [
+      {
+        "rel": "",
+        "href": ""
+      }
+    ],
+    "Sections": [
+      {
+        "SignatureStatus": [""],
+        "Pages": {
+          "Page": []
+        },
+        "Thumbnails": {
+          "Page": []
+        },
+        "Links": [
+          {
+            "rel": "",
+            "href": ""
+          }
+        ],
+        "Id": "",
+        "ContentType": "",
+        "HaveMorePages": true,
+        "PageCount": 0,
+        "FileSize": 0,
+        "OriginalFileName": "",
+        "ContentModified": "",
+        "HasTextAnnotation": true,
+        "AnnotationsPreview": true
+      }
+    ],
+    "ContentType": "",
+    "HaveMoreTotalPages": true,
+    "HasTextAnnotation": true,
+    "HasXmlDigitalSignatures": true,
+    "AnnotationsPreview": true,
+    "TotalPages": 0,
+    "Id": 0,
+    "Title": "",
+    "LastModified": "",
+    "LastModifiedSpecified": true,
+    "CreatedAt": "",
+    "CreatedAtSpecified": true,
+    "FileSize": 0,
+    "SectionCount": 0,
+    "IntellixTrust": "",
+    "VersionStatus": ""
+  }
+  
+   ```
+  
+  Please note that the response body may contain additional properties specific to your platform or configuration. These properties provide information about the checked-in document, its fields, flags, sections, and other related details.
+  
+  It is recommended to refer to the platform's documentation or contact the platform's support team for more information on the specific properties and their meanings in the response.
+  
+  File Formats:
+  
+  CheckIn.json:
+  
+  ``` json
+  {
+    "DocumentVersion": {
+      "Major": "10",
+      "Minor": "0"
+    },
+    "Comments": "Check-in Test"
+  }
+  
+   ```
+}

@@ -1,0 +1,47 @@
+meta {
+  name: Get All Roles for a Specific User
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Organization/UserRoles?UserId={{UserId}}&Active&Type&Name
+  body: json
+  auth: inherit
+}
+
+params:query {
+  UserId: {{UserId}}
+  Active: 
+  Type: 
+  Name: 
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("UserId") !== undefined && bru.getEnvVar("UserId") !== null) === false || bru.getEnvVar("UserId") === "") {        
+          throw new Error("UserId is empty or does not exist. Please ensure it exists and run the 'Get All Users' request");
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint makes an HTTP GET request to retrieve user roles within an organization based on the provided UserId, Active status, Type, and Name. The response will contain an array of items, where each item includes the Id, Name, Active status, and Type of the user role.
+  
+  For example:
+  
+  - To retrieve user roles for a specific user, include the UserId parameter in the request.
+  - To filter by active status, include the Active parameter.
+  - To filter by role type, include the Type parameter.
+  - To filter by role name, include the Name parameter.
+      
+  
+  The response will be in JSON format with a 200 status code, and will include an array of items, where each item contains the Id, Name, Active status, and Type of the user role.
+}

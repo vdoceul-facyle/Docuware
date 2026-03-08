@@ -1,0 +1,152 @@
+meta {
+  name: Batch Update Index Fields By Search
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Operations/BatchDocumentsUpdateFields
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Accept-Encoding: gzip
+  Content-Type: application/vnd.docuware.platform.batchupdateprocess+json
+}
+
+body:json {
+  {
+      "Source": {
+          "$type": "BatchUpdateDialogExpressionSource",
+          "Expression": {
+              "Operation": "And",
+              "Condition": [
+                  {
+                      "DBName": "DOCUMENT_TYPE",
+                      "Value": [
+                          "Test"
+                      ]
+                  }
+              ]
+          }
+      },
+      "Data": {
+          "Field": [
+              {
+                  "FieldName": "DOCUMENT_TYPE",
+                  "Item": "Batch Update Test"
+              }
+          ],
+          "StoreDialogId": "",
+          "BatchSize": "100",
+          "BreakOnError": false,
+          "ForceUpdate": true
+      }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to perform batch updates on the fields of multiple documents within a file cabinet. The documents to be updated are specified by the `FileCabinetId` parameter.
+  
+  To make a POST request to this endpoint, use the following URL: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Operations/BatchDocumentsUpdateFields`.
+  
+  The request should include the necessary parameters and data in the request body to specify the documents to be updated and the fields to be modified.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Source": {
+          "$type": "BatchUpdateDialogExpressionSource",
+          "Expression": {
+              "Operation": "And",
+              "Condition": [
+                  {
+                      "DBName": "DOCUMENT_TYPE",
+                      "Value": [
+                          "Test"
+                      ]
+                  }
+              ]
+          }
+      },
+      "Data": {
+          "Field": [
+              {
+                  "FieldName": "DOCUMENT_TYPE",
+                  "Item": "Batch Update Test"
+              }
+          ],
+          "StoreDialogId": "",
+          "BatchSize": "100",
+          "BreakOnError": false,
+          "ForceUpdate": true
+      }
+  }
+  
+   ```
+  
+  This object specifies the parameters to be used when performing a batch update on multiple documents in DocuWare. Here are the details for each field in the object:
+  
+  - "Source" is an object that specifies the source documents to be updated using a Dialog Expression. Here are the details for each field in the object:
+      
+      - "$type" is a string that specifies the type of source documents being updated.
+          
+      - "Expression" is an object that specifies the search criteria to be used when selecting documents to be updated. Here are the details for each field in the object:
+          
+          - "Operation" is a string that specifies the boolean operation to be used when evaluating the search conditions in the "Condition" array. In this case, the value "And" indicates that the query should return results that match all of the specified search conditions.
+              
+          - "Condition" is an array of objects that specifies the search conditions to be used for the select list. Each object in the array represents a separate search condition, and contains the following fields:
+              
+              - "DBName" is a string that represents the name of the database field being searched.
+                  
+              - "Value" is an array of strings that represents the search value(s) to be used for the specified database field.
+                  
+  - "Data" is an object that specifies the updated data to be applied to each of the source documents. Here are the details for each field in the object:
+      
+      - "Field" is an array of objects that represents the updated field data to be applied to each of the source documents. Each object in the array contains the following fields:
+          
+          - "FieldName" is a string that represents the name of the field to be updated.
+              
+          - "Item" is a string that represents the new value to be assigned to the field.
+              
+      - "StoreDialogId" is a string that represents the ID of the store dialog to be used when updating the documents.
+          
+      - "BatchSize" is a string that represents the maximum number of documents to be updated in a single batch.
+          
+      - "BreakOnError" is a boolean flag that indicates whether to stop the batch update process if an error is encountered.
+          
+      - "ForceUpdate" is a boolean flag that indicates whether to force the update of all documents, even if no changes were made to their field data.
+          
+  
+  ### Response
+  
+  The response to a successful execution of this request will have a status code of 200. The response body will contain the following information:
+  
+  ```
+  {
+      "Item": [],
+      "SuccessCount": 0
+  }
+  
+   ```
+  
+  The `Item` field will contain an array of the updated documents, if any. In this case, the array is empty, indicating that no documents were updated. The `SuccessCount` field indicates the number of documents that were successfully updated.
+  
+  Please refer to the API documentation for more details on the request parameters and the expected format of the request body.
+}

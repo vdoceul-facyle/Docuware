@@ -1,0 +1,86 @@
+meta {
+  name: Get All Dialogs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Dialogs
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  const response = res.getBody();
+  var selectedSearchDialog = response.Dialog.find(dialog => { return dialog.IsDefault === true });
+  if (selectedSearchDialog === undefined)
+  {    
+      selectedSearchDialog = response.Dialog.find(dialog => { return dialog.DisplayName === "custom" });
+  }
+  bru.setEnvVar("SearchDialogId", selectedSearchDialog.Id);
+  bru.setEnvVar("IndexDialogId", "i_" + selectedSearchDialog.AssignedDialogId);
+  
+  var selectedStoreDialog = response.Dialog.find(dialog => { return dialog.Type === "Store" && dialog.IsDefault === true });
+  bru.setEnvVar("StoreDialogId", selectedStoreDialog.Id);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint is used to retrieve the dialogs associated with a specific file cabinet. It sends an HTTP GET request to the server with the following URL: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Dialogs`.
+  
+  ### Request Parameters
+  
+  This endpoint does not require any request parameters.
+  
+  ### Response
+  
+  The response to this request will be a JSON object with a `Dialog` property. The `Dialog` property is an array of dialog objects. Each dialog object has the following properties:
+  
+  - `$type`: The type of the dialog.
+  - `Links`: An array of link objects associated with the dialog. Each link object has `rel` and `href` properties.
+  - `Id`: The unique identifier of the dialog.
+  - `FileCabinetId`: The unique identifier of the file cabinet that the dialog belongs to.
+  - `FileCabinetName`: The name of the file cabinet that the dialog belongs to.
+  - `DisplayName`: The display name of the dialog.
+  - `IsForMobile`: A boolean value indicating whether the dialog is for mobile devices.
+  - `Color`: The color associated with the dialog.
+  - `IsDefault`: A boolean value indicating whether the dialog is the default dialog.
+  - `Type`: The type of the dialog.
+      
+  
+  ### Examples
+  
+  Here are some examples of responses for this request:
+  
+  ``` json
+  {
+    "Dialog": [
+      {
+        "$type": "",
+        "Links": [
+          {
+            "rel": "",
+            "href": ""
+          }
+        ],
+        "Id": "",
+        "FileCabinetId": "",
+        "FileCabinetName": "",
+        "DisplayName": "",
+        "IsForMobile": true,
+        "Color": "",
+        "IsDefault": true,
+        "Type": ""
+      }
+    ]
+  }
+  
+   ```
+}

@@ -1,0 +1,40 @@
+meta {
+  name: Get Documents from a File Cabinet
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents?Count=1&Fields=DOCUMENT_TYPE,COMPANY_NAME
+  body: none
+  auth: inherit
+}
+
+params:query {
+  Count: 1
+  Fields: DOCUMENT_TYPE,COMPANY_NAME
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  const response = res.getBody();
+  const selectedDocument = response.Items[0];
+  bru.setEnvVar("DocumentId", selectedDocument.Id);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint retrieves a list of documents from a specific file cabinet. The request is an HTTP GET request sent to the server URL with the specified platform, file cabinet ID, and additional query parameters. The query parameters include "Count" and "Fields" which limit the number of documents returned and specify the fields to include in the response.
+  
+  The execution of this request returns a response with a status code of 200. The response body contains an object with a "Count" property, which indicates if there are more documents available and if the limit has been exceeded. The "Items" property contains an array of documents, where each document has various properties such as "FileCabinetId", "Fields", "Flags", "Links", "Sections", "ContentType", "HaveMoreTotalPages", "HasTextAnnotation", "HasXmlDigitalSignatures", "AnnotationsPreview", "TotalPages", "Id", "Title", "LastModified", "CreatedAt", "FileSize", "SectionCount", "IntellixTrust", and "VersionStatus".
+  
+  Please note that the specific values in the response have been omitted for security reasons. The response may contain additional properties that are not mentioned here.
+  
+  To use this endpoint, replace the placeholders in the URL with the actual values. You can also customize the query parameters to retrieve specific documents and fields. Make sure to handle the response appropriately based on the status code and the properties of the returned documents.
+}

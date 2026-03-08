@@ -1,0 +1,39 @@
+meta {
+  name: Delete Section
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections/{{SectionId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  bru.setEnvVar("SectionId", "");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP DELETE request is used to delete a specific section from a file cabinet in the specified platform. The request URL should be in the format `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections/{{SectionId}}`.
+  
+  ### Request Parameters
+  
+  - `ServerUrl` (required): The URL of the server.
+  - `Platform` (required): The platform on which the file cabinet exists.
+  - `FileCabinetId` (required): The unique identifier of the file cabinet.
+  - `SectionId` (required): The unique identifier of the section to be deleted.
+      
+  
+  ### Response
+  
+  The response will have a status code of 200 if the section is successfully deleted. The response body will be empty.
+}

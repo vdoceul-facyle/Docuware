@@ -1,0 +1,72 @@
+meta {
+  name: Get Dialogs of a Specific Type
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Dialogs?DialogType=Search
+  body: none
+  auth: inherit
+}
+
+params:query {
+  DialogType: Search
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint retrieves a list of dialogs for a specific file cabinet in the system. The request is an HTTP GET request to `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Dialogs?dialogType=Search`, where `{{ServerUrl}}` is the base URL of the server, `{{Platform}}` is the platform name, and the unique identifier of the file cabinet.
+  
+  The response will contain an array of dialog objects, with each object representing a dialog associated with the file cabinet. Here is an example response:
+  
+  ```
+  {
+    "Dialog": [
+      {
+        "$type": "",
+        "Links": [
+          {
+            "rel": "",
+            "href": ""
+          }
+        ],
+        "Id": "",
+        "FileCabinetId": "",
+        "FileCabinetName": "",
+        "DisplayName": "",
+        "IsForMobile": true,
+        "Color": "",
+        "IsDefault": true,
+        "Type": ""
+      }
+    ]
+  }
+  
+   ```
+  
+  Each dialog object will have the following properties:
+  
+  - `$type`: The type of the dialog.
+  - `Links`: An array of links associated with the dialog.
+  - `Id`: The unique identifier of the dialog.
+  - `FileCabinetId`: The unique identifier of the file cabinet to which the dialog belongs.
+  - `FileCabinetName`: The name of the file cabinet.
+  - `DisplayName`: The display name of the dialog.
+  - `IsForMobile`: A boolean value indicating whether the dialog is for mobile devices.
+  - `Color`: The color associated with the dialog.
+  - `IsDefault`: A boolean value indicating whether the dialog is the default dialog.
+  - `Type`: The type of the dialog.
+      
+  
+  Please note that the values for the properties may vary in the actual response.
+  
+  To use this endpoint, make an HTTP GET request to the specified URL, replacing the placeholders with the actual values. The response will provide you with the list of dialogs associated with the specified file cabinet.
+}

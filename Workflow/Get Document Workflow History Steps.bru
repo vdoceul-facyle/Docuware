@@ -1,0 +1,37 @@
+meta {
+  name: Get Document Workflow History Steps
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Workflows/{{WorkflowId}}/Instances/{{WorkflowInstanceId}}/History
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("WorkflowId") !== undefined && bru.getEnvVar("WorkflowId") !== null) === false || bru.getEnvVar("WorkflowId") === "") {        
+          throw new Error("WorkflowId is empty or does not exist. Please ensure it exists and run the 'Get Document Workflow History' request on a valid document.");
+  }
+  
+  if ((bru.getEnvVar("WorkflowInstanceId") !== undefined && bru.getEnvVar("WorkflowInstanceId") !== null) === false || bru.getEnvVar("WorkflowInstanceId") === "") {        
+          throw new Error("WorkflowInstanceId is empty or does not exist. Please ensure it exists and run the 'Get Document Workflow History' request on a valid document.");
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint retrieves the history of a specific workflow instance. The request should be sent to {{ServerUrl}}/{{Platform}}/Workflows/29341189-7564-4194-ba2c-33963f41891f/Instances/b13d1794-b4b7-5e99-91d9-0bcaa13036f3/History using an HTTP GET method.
+  
+  The response will include a JSON document containing details such as the workflow ID, instance name, version, and a list of historical steps including activity names, types, and dates.
+  
+  Additionally, it provides information about the parameters and results of each historical step.
+}

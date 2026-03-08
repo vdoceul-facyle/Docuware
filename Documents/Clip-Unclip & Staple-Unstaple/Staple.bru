@@ -1,0 +1,169 @@
+meta {
+  name: Staple
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{DocumentTrayId}}/Operations/ContentMerge
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json, text/javascript, */*; q=0.01
+  Content-Type: application/json
+  X-Requested-With: XMLHttpRequest
+  Connection: keep-alive
+}
+
+body:json {
+  {
+      "Documents": [
+          8,
+          9
+      ],
+      "Operation": "Staple",
+      "Force": false
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+  var documentIdField = response.Fields.find(field => { return field.FieldName === "DWDOCID"});
+  bru.setEnvVar("MergedDocumentId", documentIdField.Item);
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint is used to merge the content of multiple documents within a specific document tray in the file cabinets of a platform. The merged content will be stored as a new document.
+  
+  To merge the content, send an HTTP POST request to `{{ServerUrl}}/{{Platform}}/FileCabinets/{{DocumentTrayId}}/Operations/ContentMerge`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - DocumentTrayId: The ID of the document tray.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Documents": [
+          6,
+          7
+      ],
+      "Operation": "Staple",
+      "Force": false
+  }
+  
+   ```
+  
+  This is a request body in JSON format used to merge documents in DocuWare using the ContentMerge method. It includes the following key-value pairs:
+  
+  - "Documents": An array that contains the IDs of the documents to be merged. In this example, Documents contains the IDs of two documents: 6 and 7.
+  - "Operation": A string that specifies the type of merge operation to be performed. In this example, the value of Operation is "Staple", which means that the documents will be merged by stapling or cutting the pages from each document and merging them together.
+  - "Force": A boolean value that indicates whether conflicting settings such as page orientation and size between the documents should be overridden during the merge.  
+      If set to true, conflicting settings will be overridden with values from the source document.  
+      If set to false, conflicting settings will not be overridden and an error will be thrown if they are detected. In this example, Force is set to \`false
+      
+  
+  ### Response
+  
+  The response returned by the execution of this request has a status code of 200, indicating a successful operation. The response body contains the merged document's metadata and content information.
+  
+  Here is an example of the response body:
+  
+  ``` json
+  {
+    "FileCabinetId": "",
+    "Fields": [
+      {
+        "SystemField": true,
+        "FieldName": "",
+        "FieldLabel": "",
+        "IsNull": true,
+        "ReadOnly": true,
+        "Item": 0,
+        "ItemElementName": ""
+      }
+    ],
+    "Flags": {
+      "IsCold": true,
+      "IsDBRecord": true,
+      "IsCheckedOut": true,
+      "IsCopyRightProtected": true,
+      "IsVoiceAvailable": true,
+      "HasAppendedDocuments": true,
+      "IsProtected": true,
+      "IsDeleted": true,
+      "IsEmail": true
+    },
+    "Links": [
+      {
+        "rel": "",
+        "href": ""
+      }
+    ],
+    "Sections": [
+      {
+        "SignatureStatus": [""],
+        "Pages": {
+          "Page": []
+        },
+        "Thumbnails": {
+          "Page": []
+        },
+        "Links": [
+          {
+            "rel": "",
+            "href": ""
+          }
+        ],
+        "Id": "",
+        "ContentType": "",
+        "HaveMorePages": true,
+        "PageCount": 0,
+        "FileSize": 0,
+        "OriginalFileName": "",
+        "ContentModified": "",
+        "HasTextAnnotation": true,
+        "AnnotationsPreview": true
+      }
+    ],
+    "ContentType": "",
+    "HaveMoreTotalPages": true,
+    "HasTextAnnotation": true,
+    "HasXmlDigitalSignatures": true,
+    "AnnotationsPreview": true,
+    "TotalPages": 0,
+    "Id": 0,
+    "Title": "",
+    "LastModified": "",
+    "LastModifiedSpecified": true,
+    "CreatedAt": "",
+    "CreatedAtSpecified": true,
+    "FileSize": 0,
+    "SectionCount": 0,
+    "IntellixTrust": "",
+    "VersionStatus": ""
+  }
+  
+   ```
+  
+  The response body provides information about the merged document, including its ID, title, file size, content type, creation date, last modified date, and various flags indicating the document's properties such as whether it is protected, deleted, or an email.
+  
+  The `Sections`array in the response body contains details about the merged document's sections, including signature status, page count, file size, original file name, and whether it has text annotations or annotations preview.
+  
+  Please note that the example response provided above may not contain actual values for some properties, as they were not included in the response from the server.
+  
+  It is recommended to refer to the API documentation or contact the API provider for more detailed information about the response structure and the meaning of each property.
+}

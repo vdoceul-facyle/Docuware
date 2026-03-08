@@ -1,0 +1,62 @@
+meta {
+  name: Get Roles
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Organization/Roles?Type=&Active=&Name=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  Type: 
+  Active: 
+  Name: 
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint makes an HTTP GET request to retrieve a list of roles within the specified organization and platform. The request can include query parameters for filtering the roles based on type, activity status, and name.
+  
+  ### Request Parameters
+  
+  - `Type` (optional): Filter the roles by type.
+  - `Active` (optional): Filter the roles by activity status.
+  - `Name` (optional): Filter the roles by name.
+      
+  
+  ### Response
+  
+  Upon a successful request, the server will respond with a status code of 200 and a JSON object containing an array of role items. Each role item includes an ID, name, activity status, type, and a list of links associated with the role.
+  
+  Example Response:
+  
+  ``` json
+  {
+      "Item": [
+          {
+              "Links": [
+                  {
+                      "rel": "",
+                      "href": ""
+                  }
+              ],
+              "Id": "",
+              "Name": "",
+              "Active": true,
+              "Type": ""
+          }
+      ]
+  }
+  
+   ```
+}

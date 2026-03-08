@@ -1,0 +1,82 @@
+meta {
+  name: Update User
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/Organization/UserInfo
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+      "Id": "{{CreatedUserId}}",
+      "Actve": true,
+      "FirstName": "Peter",
+      "LastName": "Engineering",
+      "Salutation": "",
+      "Name": "Peter Engineering Update",
+      "Email": "peter@peters-engineering.com",
+      "OutOfOffice": {
+          "IsOutOfOffice": "true",
+          "StartDateTime": "2022-01-01T13:00:00.0000000Z",
+          "EndDateTime": "2022-12-31T13:00:00.0000000Z"
+      }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  ### Add Organization User Information
+  
+  This API endpoint allows you to add user information for an organization on the specified platform.
+  
+  #### Request Body
+  
+  - `Id` (string, required): The unique identifier for the user.
+      
+  - `Actve` (boolean, optional): Indicates whether the user is active.
+      
+  - `FirstName` (string, optional): The first name of the user.
+  - `LastName` (string, optional): The last name of the user.
+  - `Salutation` (string, optional): The salutation for the user.
+  - `Name` (string, optional): The name of the user.
+  - `Email` (string, optional): The email address of the user.
+  - `OutOfOffice` (object, optional): Information about the user's out of office status.
+      - `IsOutOfOffice` (string, optional): Indicates whether the user is out of office.
+      - `StartDateTime` (string, optional): The start date and time of the out of office period.
+      - `EndDateTime` (string, optional): The end date and time of the out of office period.
+  
+  #### Response
+  
+  Upon successful execution, the API returns a status code of 200 and a JSON response with the following fields:
+  
+  - `IsHighSecurity` (boolean): Indicates whether high security settings are enabled.
+  - `EMail` (string): The email address of the user.
+  - `DefaultWebBasket` (string): The default web basket for the user.
+  - `OutOfOffice` (object): Information about the user's out of office status.
+      - `IsOutOfOffice` (boolean): Indicates whether the user is out of office.
+      - `StartDateTime` (string): The start date and time of the out of office period.
+      - `StartDateTimeSpecified` (boolean): Indicates whether the start date and time are specified.
+      - `EndDateTime` (string): The end date and time of the out of office period.
+      - `EndDateTimeSpecified` (boolean): Indicates whether the end date and time are specified.
+  - `RegionalSettings` (object): Regional settings for the user.
+  - `Links` (array): An array of links related to the user.
+  - `Id` (string): The unique identifier for the user.
+  - `Name` (string): The name of the user.
+  - `FirstName` (string): The first name of the user.
+  - `LastName` (string): The last name of the user.
+  - `Salutation` (string): The salutation for the user.
+  - `DBName` (string): The database name associated with the user.
+  - `Active` (boolean): Indicates whether the user is active.
+}

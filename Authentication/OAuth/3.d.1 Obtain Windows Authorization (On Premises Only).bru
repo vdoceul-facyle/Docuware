@@ -1,0 +1,41 @@
+meta {
+  name: 3.d.1 Obtain Windows Authorization (On Premises Only)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{WindowsAuthEndpoint}}
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("WindowsUsername") !== undefined && bru.getEnvVar("WindowsUsername") !== null) === false || bru.getEnvVar("WindowsUsername") === "") {        
+          throw new Error("WindowsUsername is empty or does not exist.");
+  }
+  if ((bru.getEnvVar("WindowsUserPassword") !== undefined && bru.getEnvVar("WindowsUserPassword") !== null) === false || bru.getEnvVar("WindowsUserPassword") === "") {        
+          throw new Error("WindowsUserPassword is empty or does not exist.");
+  }
+  if ((bru.getEnvVar("WindowsAuthEndpoint") !== undefined && bru.getEnvVar("WindowsAuthEndpoint") !== null) === false || bru.getEnvVar("WindowsAuthEndpoint") === "") {        
+          throw new Error("WindowsAuthEndpoint is empty or does not exist.");
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  
+  This HTTP POST request is used to authenticate with a Windows authentication endpoint. The request uses the x-www-form-urlencoded body type, but no specific parameters were provided in the last call.
+  
+  ### Response
+  The last execution of this request returned a status code of 200 and a response content type of text/xml. However, the response body was null.
+  
+  
+}

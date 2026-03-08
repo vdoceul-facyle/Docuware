@@ -1,0 +1,115 @@
+meta {
+  name: Delete Documents
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/TrashBin/BatchDelete
+  body: json
+  auth: inherit
+}
+
+headers {
+  accept: application/json, text/javascript, */*; q=0.01
+  content-type: application/json
+}
+
+body:json {
+  {
+      "Id": [
+          "{{DeletedDocumentId}}"
+      ]
+  }
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("DeletedDocumentId") !== undefined && bru.getEnvVar("DeletedDocumentId") !== null) === false || bru.getEnvVar("DeletedDocumentId") === "") {        
+          throw new Error("DeletedDocumentId is empty or does not exist. Please ensure it exists and run the 'Documents Trash Bin -> Get Documents' request.");
+  }
+}
+
+script:post-response {
+  bru.setEnvVar("DeletedDocumentId", "");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to delete multiple items from the trash bin in the specified platform. The items to be deleted are sent in the request body.
+  
+  To delete multiple items, send an HTTP POST request to `{{ServerUrl}}/{{Platform}}/TrashBin/BatchDelete`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Id": [
+          "tr_e44651fb-bcd8-4606-9fcf-f380a34e6f8d-488"
+      ]
+  }
+  
+   ```
+  
+  This is a JSON request body used to restore one or more deleted documents from the Trash Bin in DocuWare through the {{ServerUrl}}/{{Platform}}/TrashBin/BatchDelete endpoint. It includes the following key-value pairs:
+  
+  - "Id": An array of string values representing the IDs of the documents to be deleted. In this example, the array contains one document ID: "tr_e44651fb-bcd8-4606-9fcf-f380a34e6f8d-488".  
+      The "Id" array can include multiple document IDs if you want to delete multiple documents in a batch. Note that in order to delete a document, the corresponding file cabinet and organization must still exist and the user must have sufficient permissions to perform the operation.
+      
+  
+  ### Response
+  
+  ```
+  The API will respond with a JSON object containing the following properties:
+  
+   ```
+  
+  - `FailedItems` (array): An array of objects representing the items that failed to be deleted. Each object will have the following properties:
+      - `Id` (string): The unique identifier of the failed item.
+      - `ErrorMessage` (string): An error message explaining why the deletion failed.
+  - `SuccessCount` (integer): The number of items successfully deleted.
+      
+  
+  ### Examples
+  
+  Example 1: Failed deletion of items
+  
+  ```
+  {
+    "FailedItems": [
+      {
+        "Id": "item1",
+        "ErrorMessage": "Failed to delete item1"
+      },
+      {
+        "Id": "item2",
+        "ErrorMessage": "Failed to delete item2"
+      }
+    ],
+    "SuccessCount": 0
+  }
+  
+   ```
+  
+  Example 2: Successful deletion of items
+  
+  ```
+  {
+    "FailedItems": [],
+    "SuccessCount": 2
+  }
+  
+   ```
+  
+  Please note that the actual response may vary based on the specific platform and server configuration.
+}

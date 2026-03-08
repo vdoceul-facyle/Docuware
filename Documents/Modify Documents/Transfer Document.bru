@@ -1,0 +1,100 @@
+meta {
+  name: Transfer Document
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Task/Transfer?StoreDialogId={{StoreDialogId}}
+  body: text
+  auth: inherit
+}
+
+params:query {
+  StoreDialogId: {{StoreDialogId}}
+}
+
+headers {
+  Accept: application/json, text/javascript, */*; q=0.01
+  Content-Type: application/vnd.docuware.platform.documentstransferinfo+json
+  X-Requested-With: XMLHttpRequest
+  Connection: keep-alive
+}
+
+body:text {
+  {
+      "SourceFileCabinetId": "{{DocumentTrayId}}",
+      "Documents": [
+          {
+              "Id": {{DocumentId}},
+              "Fields": null
+          }
+      ],
+      "KeepSource": true,
+      "FillIntellix": false,
+      "UseDefaultDialog": false
+  }
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("FileCabinetId") !== undefined && bru.getEnvVar("FileCabinetId") !== null) === false || bru.getEnvVar("FileCabinetId") === "") {        
+          throw new Error("FileCabinetId is empty or does not exist. Please ensure it exists and run the 'Get All File Cabinets and Document Trays' request.");
+  }
+  
+  if ((bru.getEnvVar("DocumentId") !== undefined && bru.getEnvVar("DocumentId") !== null) === false || bru.getEnvVar("DocumentId") === "") {        
+          throw new Error("DocumentId is empty or does not exist. Please ensure it exists and run the 'Get Documetns from a File Cabinet' request.");
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Summary:
+  
+  This request transfers one or more documents from a Document Tray/File Cabinet to another Document Tray/File Cabinet.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+  - DocumentId: The ID of the document.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "SourceFileCabinetId": "{{DocumentTrayId}}",
+      "Documents": [
+          {
+              "Id": {{DocumentId}},
+              "Fields": null
+          }
+      ],
+      "KeepSource": true,
+      "FillIntellix": false,
+      "UseDefaultDialog": false
+  }
+  
+   ```
+  
+  This is a request body in JSON format used to transfer a document in DocuWare. It includes the following key-value pairs:
+  
+  - "SourceFileCabinetId": A string value that represents the ID of the document tray from which the document is being transferred. It is populated with a placeholder {{DocumentTrayId}} that is expected to be replaced with the actual ID value during runtime.
+  - "Documents": An array of objects that represent the documents to be transferred. In this case, there is only one document being transferred, which is identified by its Id.
+      - "Id": A numeric value that represents the ID of the document being transferred. It is populated with a placeholder {{DocumentId}} that is expected to be replaced with the actual ID value during runtime.
+      - "Fields": In this example, this property is set to null, indicating that no changes to the document's metadata should be made during the transfer.
+  - "KeepSource": A boolean value that specifies whether the source document should be kept or deleted after the transfer. In this example, it is set to true, indicating that the source document should be kept.
+  - "FillIntellix": A boolean value that specifies whether Intellix should be used to automatically populate metadata fields for the transferred document. In this example, it is set to false, indicating that Intellix should not be used.
+  - "UseDefaultDialog": A boolean value that specifies whether the default dialog should be used to catalog the transferred document. In this example, it is set to false, indicating that the default
+      
+  
+  ### Response
+  
+  The response contains the updated index fields for the specified document.
+}

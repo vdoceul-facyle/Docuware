@@ -1,0 +1,54 @@
+meta {
+  name: Get Total Number of Documents
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Query/CountExpression?DialogId={{SearchDialogId}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  DialogId: {{SearchDialogId}}
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint is used to query the count expression for a specific file cabinet in the given platform. The count expression represents the number of records that match the specified search criteria.
+  
+  To make a request, send an HTTP GET request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Query/CountExpression?dialogId={{SearchDialogId}}
+  
+   ```
+  
+  Replace `{{ServerUrl}}` with the base URL of the server, `{{Platform}}` with the name of the platform, `{{FileCabinetId}}` with the ID of the file cabinet, and `{{SearchDialogId}}` with the ID of the search dialog.
+  
+  The response to the request will have a status code of 200 if the request is successful. The response body will be in JSON format and will contain the count of records that match the specified search criteria. The count will be under the `Group` array, with the `Count` property indicating the number of records. The `TimeStamp` property will provide the timestamp of the response.
+  
+  Here is an example response:
+  
+  ```
+  {
+    "Group": [
+      {
+        "Count": 0
+      }
+    ],
+    "TimeStamp": ""
+  }
+  
+   ```
+  
+  Please note that the actual count value and timestamp will vary based on the specific request and response.
+}

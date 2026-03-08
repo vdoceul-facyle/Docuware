@@ -1,0 +1,67 @@
+meta {
+  name: Get All Sections from a Document
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections?DocId={{DocumentId}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  DocId: {{DocumentId}}
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("DocumentId") !== undefined && bru.getEnvVar("DocumentId") !== null) === false || bru.getEnvVar("DocumentId") === "") {        
+          throw new Error("DocumentId is empty or does not exist. Please ensure it exists and run the 'Get Documetns from a File Cabinet' request.");
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+  var firstSection = response.Section[0];
+  bru.setEnvVar("SectionId", firstSection.Id);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to retrieve the sections of a specific file cabinet document.
+  
+  To make a request, send an HTTP GET request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections?DocId={{DocumentId}}
+  
+   ```
+  
+  Replace `{{ServerUrl}}` with the base URL of the server, `{{Platform}}` with the platform name, `{{FileCabinetId}}` with the ID of the file cabinet, and `{{DocumentId}}` with the ID of the document you want to retrieve the sections for.
+  
+  The response will have a status code of 200 if the request is successful. The response body will contain an array of sections, each represented by an object with the following properties:
+  
+  - `SignatureStatus` (array): An array of signature statuses for the section.
+  - `Pages` (object): An object containing information about the pages of the section.
+  - `Thumbnails` (object): An object containing information about the thumbnails of the section.
+  - `Links` (array): An array of links related to the section.
+  - `Id` (string): The ID of the section.
+  - `ContentType` (string): The content type of the section.
+  - `HaveMorePages` (boolean): Indicates whether there are more pages in the section.
+  - `PageCount` (number): The total number of pages in the section.
+  - `FileSize` (number): The size of the section file.
+  - `OriginalFileName` (string): The original file name of the section.
+  - `ContentModified` (string): The date and time when the section content was last modified.
+  - `HasTextAnnotation` (boolean): Indicates whether the section has text annotations.
+  - `AnnotationsPreview` (boolean): Indicates whether the section has an annotations preview.
+      
+  
+  Please note that the specific values in the response may vary and should not be relied upon for documentation purposes.
+}

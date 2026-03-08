@@ -1,0 +1,50 @@
+meta {
+  name: Download Thumbnail
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Rendering/{{SectionId}}/Thumbnail?Page={{Page}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  Page: {{Page}}
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("SectionId") !== undefined && bru.getEnvVar("SectionId") !== null) === false || bru.getEnvVar("SectionId") === "") {        
+          throw new Error("SectionId is empty or does not exist. Please ensure it exists and run the 'Get Sections from a Document' request.");
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint is used to retrieve a thumbnail image of a specific section within a file cabinet in the specified platform. The thumbnail image represents a specific page within the section.
+  
+  To make a request, you need to provide the following parameters in the URL path:
+  
+  - `ServerUrl`: The URL of the server where the platform is hosted.
+  - `Platform`: The name or identifier of the platform.
+  - `FileCabinetId`: The unique identifier of the file cabinet.
+  - `SectionId`: The unique identifier of the section within the file cabinet.
+  - `Page`: The page number for which you want to retrieve the thumbnail image.
+      
+  
+  The HTTP method used for this request is GET.
+  
+  The execution of this request returns a response with a status code of 200. However, the response body was null, indicating that no data was returned.
+  
+  Please note that the response body may contain the thumbnail image data in a different execution, but in this particular case, it is empty.
+  
+  Make sure to handle the response appropriately based on the status code and the actual response body received.
+}

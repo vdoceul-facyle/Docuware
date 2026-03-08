@@ -1,0 +1,59 @@
+meta {
+  name: Get Groups
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Organization/Groups?Active=&Name=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  Active: 
+  Name: 
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint makes an HTTP GET request to retrieve a list of organization groups based on the provided parameters. The "Active" parameter is used to filter active or inactive groups, and the "Name" parameter is used to search for groups by name.
+  
+  ### Request Parameters
+  
+  - Active (optional): Filter the groups based on their active status.
+  - Name (optional): Search for groups by name.
+      
+  
+  ### Response
+  
+  The response will have a status code of 200 and a content type of "application/json". The response body will contain an array of "Item" objects, each representing a group. Each "Item" object includes "Links" array, "Id", "Name", and "Active" properties.
+  
+  Example:
+  
+  ``` json
+  {
+      "Item": [
+          {
+              "Links": [
+                  {
+                      "rel": "",
+                      "href": ""
+                  }
+              ],
+              "Id": "",
+              "Name": "",
+              "Active": true
+          }
+      ]
+  }
+  
+   ```
+}

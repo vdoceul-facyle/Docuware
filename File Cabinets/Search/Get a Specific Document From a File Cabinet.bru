@@ -1,0 +1,56 @@
+meta {
+  name: Get a Specific Document From a File Cabinet
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("DocumentId") !== undefined && bru.getEnvVar("DocumentId") !== null) === false || bru.getEnvVar("DocumentId") === "") {        
+          throw new Error("DocumentId is empty or does not exist. Please ensure it exists and run the 'Get Documents from a File Cabinet' request.");
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP GET request retrieves information about a specific document in a file cabinet. The request should be made to the following endpoint: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}`.
+  
+  The response for this request includes various properties related to the document. Here are some examples of the response properties:
+  
+  - `Fields`: An array of fields associated with the document. Each field object includes information such as field name, label, nullability, read-only status, and system field indicator.
+  - `Flags`: An object containing various flags indicating properties of the document, such as whether it is a cold document, a database record, checked out, copy-right protected, voice available, has appended documents, protected, deleted, or an email.
+  - `Links`: An array of links associated with the document. Each link object includes information about the link's relationship and href.
+  - `Sections`: An array of sections within the document. Each section object includes information such as signature status, links, section ID, content type, page count, file size, original file name, content modification status, and text annotation availability.
+  - `ContentType`: The content type of the document.
+  - `HaveMoreTotalPages`: A flag indicating whether there are more pages in the document.
+  - `HasTextAnnotation`: A flag indicating whether the document has text annotations.
+  - `HasXmlDigitalSignatures`: A flag indicating whether the document has XML digital signatures.
+  - `TotalPages`: The total number of pages in the document.
+  - `Id`: The ID of the document.
+  - `Title`: The title of the document.
+  - `LastModified`: The last modified date of the document.
+  - `CreatedAt`: The creation date of the document.
+  - `FileSize`: The file size of the document.
+  - `SectionCount`: The number of sections in the document.
+  - `IntellixTrust`: The IntellixTrust value of the document.
+  - `VersionStatus`: The version status of the document.
+  - `FileCabinetId`: The ID of the file cabinet containing the document.
+      
+  
+  Please note that the response example provided in the question is not a valid JSON response and may not accurately represent the actual response structure.
+  
+  To access a specific document in a file cabinet, replace `{{FileCabinetId}}` with the ID of the desired file cabinet and `{{DocumentId}}` with the ID of the desired document in the request URL.
+}

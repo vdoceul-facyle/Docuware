@@ -1,0 +1,54 @@
+meta {
+  name: Get Users of a Group
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Organization/GroupUsers?GroupId=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  GroupId: 
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint retrieves the list of users belonging to a specific group within the organization.
+  
+  The response will be in JSON format with an array of "User" objects, each containing details such as "IsHighSecurity", "EMail", "DefaultWebBasket", "OutOfOffice", "Id", "Name", "DBName", and "Active".
+  
+  Example:
+  
+  ``` json
+  {
+      "User": [
+          {
+              "IsHighSecurity": true,
+              "EMail": "",
+              "DefaultWebBasket": "",
+              "OutOfOffice": {
+                  "IsOutOfOffice": true,
+                  "StartDateTime": "",
+                  "StartDateTimeSpecified": true,
+                  "EndDateTimeSpecified": true
+              },
+              "Id": "",
+              "Name": "",
+              "DBName": "",
+              "Active": true
+          }
+      ]
+  }
+  
+   ```
+}

@@ -1,0 +1,71 @@
+meta {
+  name: 2. Get Identity Service Configuration
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{IdentityServiceUrl}}/.well-known/openid-configuration
+  body: none
+  auth: inherit
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("IdentityServiceUrl") !== undefined && bru.getEnvVar("IdentityServiceUrl") !== null) === false || bru.getEnvVar("IdentityServiceUrl") === "") {        
+          throw new Error("IdentityServiceUrl is empty or does not exist. Please ensure it exists and run the '1.  Get Responsible Identity Service' request.");
+  }
+}
+
+script:post-response {
+  const openidConfiguration = res.getBody();
+  bru.setEnvVar("TokenEndpoint", openidConfiguration.token_endpoint);
+  bru.setEnvVar("WindowsAuthEndpoint", openidConfiguration.windows_auth_endpoint);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint retrieves the OpenID configuration for the Identity Service. The OpenID configuration provides important information about the Identity Service, such as the endpoints and supported features.
+  
+  To retrieve the OpenID configuration, send an HTTP GET request to `{{IdentityServiceUrl}}/.well-known/openid-configuration`.
+  
+  The last execution of this request returned a response with a status code of 200. The response body contains the following information:
+  
+  - `issuer`: The issuer URL of the Identity Service.
+  - `jwks_uri`: The URL to retrieve the JSON Web Key Set (JWKS) for verifying JSON Web Tokens (JWTs).
+  - `authorization_endpoint`: The URL to initiate the authorization process.
+  - `token_endpoint`: The URL to exchange an authorization code for an access token.
+  - `userinfo_endpoint`: The URL to retrieve user information.
+  - `end_session_endpoint`: The URL to end the user's session.
+  - `check_session_iframe`: The URL of the check session iframe.
+  - `revocation_endpoint`: The URL to revoke an access token.
+  - `introspection_endpoint`: The URL to introspect an access token.
+  - `device_authorization_endpoint`: The URL for device authorization.
+  - `backchannel_authentication_endpoint`: The URL for backchannel authentication.
+  - `frontchannel_logout_supported`: Indicates whether frontchannel logout is supported.
+  - `frontchannel_logout_session_supported`: Indicates whether frontchannel logout with session ID is supported.
+  - `backchannel_logout_supported`: Indicates whether backchannel logout is supported.
+  - `backchannel_logout_session_supported`: Indicates whether backchannel logout with session ID is supported.
+  - `scopes_supported`: The supported scopes for requesting access to resources.
+  - `claims_supported`: The supported claims that can be requested in an ID token or userinfo response.
+  - `grant_types_supported`: The supported grant types for obtaining an access token.
+  - `response_types_supported`: The supported response types for the authorization process.
+  - `response_modes_supported`: The supported response modes for the authorization process.
+  - `token_endpoint_auth_methods_supported`: The supported authentication methods for the token endpoint.
+  - `id_token_signing_alg_values_supported`: The supported signing algorithms for ID tokens.
+  - `subject_types_supported`: The supported subject types for ID tokens.
+  - `code_challenge_methods_supported`: The supported code challenge methods for PKCE.
+  - `request_parameter_supported`: Indicates whether the request parameter is supported.
+  - `request_object_signing_alg_values_supported`: The supported signing algorithms for request objects.
+  - `prompt_values_supported`: The supported prompt values for the authorization process.
+  - `authorization_response_iss_parameter_supported`: Indicates whether the `iss` parameter is supported in authorization responses.
+  - `backchannel_token_delivery_modes_supported`: The supported token delivery modes for backchannel authentication.
+  - `backchannel_user_code_parameter_supported`: Indicates whether the `user_code` parameter is supported for backchannel authentication.
+  - `dpop_signing_alg_values_supported`: The supported signing algorithms for DPoP tokens.
+  - `windows_auth_endpoint`: The URL for Windows authentication.
+      
+  
+  Please refer to the Identity Service documentation for more information on how to use these endpoints and features.
+}

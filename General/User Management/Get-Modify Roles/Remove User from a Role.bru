@@ -1,0 +1,73 @@
+meta {
+  name: Remove User from a Role
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{ServerUrl}}/{{Platform}}/Organization/UserRoles?UserId={{UserId}}
+  body: json
+  auth: inherit
+}
+
+params:query {
+  UserId: {{UserId}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "Ids": [
+          "{{RoleId}}"
+      ],
+      "OperationType": "Remove"
+  }
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("UserId") !== undefined && bru.getEnvVar("UserId") !== null) === false || bru.getEnvVar("UserId") === "") {        
+          throw new Error("UserId is empty or does not exist. Please ensure it exists and run the 'Get All Users' request");
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP PUT request is used to remove roles for a specific user. The request is made to the endpoint `{{ServerUrl}}/{{Platform}}/Organization/UserRoles` with the query parameter `UserId` specifying the user for whom the roles are being removed.
+  
+  ### Request Parameters
+  
+  - `ServerUrl` (string): The URL of the server.
+  - `Platform` (string): The platform on which the organization is located.
+  - `UserId` (string): The ID of the user for whom the user roles are being removed (as returned in the response from "Get All Users").
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Ids": [
+          "4ef807b0-1ea1-4cda-9071-bbbf51097005"
+      ],
+      "OperationType": "Remove"
+  }
+  
+   ```
+  
+  This object specifies information about the user and the role they will be removed from. Here are the details for each field in the object:
+  
+  - "Ids" is an array of strings that represents the ID(s) of the role(s) that the user will be removed from.
+  - "OperationType" is a string that represents the type of operation to be performed on the role. In this case, the value "Remove" indicates that the specified user should be removed from the role(s).  
+      Note that the Ids field can contain the IDs of multiple roles, and should be an array even if only one role is being removed.
+      
+  
+  ### Response
+  
+  The execution of this request returns a response with a status code of 200 (OK). The response body may contain additional information about the success of the operation or any error messages.
+}

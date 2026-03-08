@@ -1,0 +1,53 @@
+meta {
+  name: Get Application Properties
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/DocumentApplicationProperties
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to retrieve document application properties to a specific document in a file cabinet.
+  
+  To retrieve a document application property, you need to make an HTTP POST request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/DocumentApplicationProperties
+  
+   ```
+  
+  The request should include the necessary parameters and their values.
+  
+  The response to the request will have a status code of 200, indicating a successful operation. The response body will contain a JSON object with the following structure:
+  
+  ``` json
+  {
+      "DocumentApplicationProperty": [
+          {
+              "Name": "",
+              "Value": ""
+          }
+      ]
+  }
+  
+   ```
+  
+  The `DocumentApplicationProperty` array will contain the newly added document application property. Each property will have a `Name` and `Value` field, which can be used to identify and retrieve the property in future requests.
+  
+  Please note that you need to replace the placeholders `{{ServerUrl}}`, `{{Platform}}`, `{{FileCabinetId}}`, and `{{DocumentId}}` with the actual values specific to your use case.
+  
+  Make sure to include the necessary authentication headers and provide the required permissions to access and modify the document application properties.
+}

@@ -1,0 +1,51 @@
+meta {
+  name: 3.b Request Token w/ a  DocuWare Token
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{TokenEndpoint}}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+body:form-urlencoded {
+  grant_type: dwtoken
+  scope: docuware.platform
+  client_id: docuware.platform.net.client
+  token: {{LoginToken}}
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("TokenEndpoint") !== undefined && bru.getEnvVar("TokenEndpoint") !== null) === false || bru.getEnvVar("TokenEndpoint") === "") {        
+          throw new Error("TokenEndpoint is empty or does not exist.");
+  }
+  
+  if ((bru.getEnvVar("LoginToken") !== undefined && bru.getEnvVar("LoginToken") !== null) === false || bru.getEnvVar("LoginToken") === "") {        
+          throw new Error("LoginToken is empty or does not exist.");
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+  bru.setEnvVar("AccessToken", response.access_token);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Summary:
+  
+  This request retrieves an access token that can be used to authenticate with DocuWare.
+  
+  Response:
+  
+  The response from this request contains an access token used to authenticate with DocuWare.
+}

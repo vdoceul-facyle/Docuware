@@ -1,0 +1,87 @@
+meta {
+  name: Unclip
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{DocumentTrayId}}/Operations/ContentDivide?DocId={{MergedDocumentId}}
+  body: json
+  auth: inherit
+}
+
+params:query {
+  DocId: {{MergedDocumentId}}
+}
+
+headers {
+  Accept: application/json, text/javascript, */*; q=0.01
+  X-Requested-With: XMLHttpRequest
+  Connection: keep-alive
+  Accept: application/json
+}
+
+body:json {
+  {
+      "Operation": "Unclip"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to divide the content of a document in a specific file cabinet and document tray. The content division is performed by making an HTTP POST request to the following URL: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{DocumentTrayId}}/Operations/ContentDivide?DocId={{ClippedDocumentId}}`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - DocumentTrayId: The ID of the document tray.
+  - MergedDocumentId: The document ID.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Operation": "Unclip"
+  }
+  
+   ```
+  
+  This is a request body in JSON format used to merge documents in DocuWare using the ContentDivide method. It includes the following key-value pairs:
+  
+  - "Operation": A string that specifies the type of merge operation to be performed. In this example, the value of Operation is "Unclip", which means that the documents will be unclipped.
+      
+  
+  ### Response
+  
+  The execution of this request returns a response with a status code of 200, indicating a successful execution. The response body contains the following information:
+  
+  - `Count`: An object that provides information about the count of items returned. It includes the properties `HasMore`, `ExceedLimit`, and `Value`.
+  - `Items`: An array of objects representing the divided content. Each item in the array contains the following properties:
+      - `FileCabinetId`: The ID of the file cabinet to which the divided content belongs.
+      - `Fields`: An array of objects representing the fields associated with the divided content. Each field object includes properties such as `SystemField`, `FieldName`, `FieldLabel`, `IsNull`, `ReadOnly`, `Item`, and `ItemElementName`.
+      - `Flags`: An object that provides information about various flags associated with the divided content. It includes properties such as `IsCold`, `IsDBRecord`, `IsCheckedOut`, `IsCopyRightProtected`, `IsVoiceAvailable`, `HasAppendedDocuments`, `IsProtected`, `IsDeleted`, and `IsEmail`.
+      - `Links`: An array of objects representing the links associated with the divided content. Each link object includes properties such as `rel` and `href`.
+      - `Sections`: An array of objects representing the sections of the divided content. Each section object includes properties such as `SignatureStatus`, `Pages`, `Thumbnails`, `Links`, `Id`, `ContentType`, `HaveMorePages`, `PageCount`, `FileSize`, `OriginalFileName`, `ContentModified`, `HasTextAnnotation`, and `AnnotationsPreview`.
+      - `ContentType`: The content type of the divided content.
+      - `HaveMoreTotalPages`: A boolean value indicating whether there are more total pages in the divided content.
+      - `HasTextAnnotation`: A boolean value indicating whether the divided content has text annotations.
+      - `HasXmlDigitalSignatures`: A boolean value indicating whether the divided content has XML digital signatures.
+      - `TotalPages`: The total number of pages in the divided content.
+      - `Id`: The ID of the divided content.
+      - `Title`: The title of the divided content.
+      - `LastModified`: The timestamp when the divided content was last modified.
+      - `CreatedAt`: The timestamp when the divided content was created.
+      - `FileSize`: The file size of the divided content.
+      - `SectionCount`: The number of sections in the divided content.
+      - `IntellixTrust`: The IntellixTrust associated with the divided content.
+      - `VersionStatus`: The version status of the divided content.
+  
+  Please note that specific values, such as names or emails, are not included in the response for security and privacy reasons. The response provides comprehensive information about the divided content and its associated properties.
+}

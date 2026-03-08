@@ -1,0 +1,185 @@
+meta {
+  name: Search for Documents in Multiple File Cabinets
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Query/DialogExpression?DialogId={{SearchDialogId}}
+  body: json
+  auth: inherit
+}
+
+params:query {
+  DialogId: {{SearchDialogId}}
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+      "Condition": [
+          {
+              "DBName": "{{DocumentTypeField}}",
+              "Value": [
+                  "{{DocumentTypeValue}}"
+              ]
+          },
+          {
+              "DBName": "DWSTOREDATETIME",
+              "Value": [
+                  "2010-01-01",
+                  "{{CurrentDate}}"
+              ]
+          }
+      ],
+      "AdditionalCabinets": [
+          "0242b887-0261-473d-aa59-96eb5cd5f709",
+      ],
+      "SortOrder": [
+          {
+              "Field": "{{DocumentTypeField}}",
+              "Direction": "Desc"
+          }
+      ],
+      "ForceRefresh": true,
+      "Operation": "And",
+      "AdditionalResultFields": [],
+      "Start": 0,
+      "Count": 100,
+      "IncludeSuggestions": false
+  }
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("SearchDialogId") !== undefined && bru.getEnvVar("SearchDialogId") !== null) === false || bru.getEnvVar("SearchDialogId") === "") {        
+          throw new Error("SearchDialogId is empty or does not exist. Please ensure it exists and run the 'Get All Dialogs' request.");
+  }
+  
+  var moment = require("moment");
+  bru.setEnvVar('CurrentDate', moment().format("YYYY-MM-DD"));
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to query a specific file cabinet's dialog expression by providing the file cabinet ID and search dialog ID. The request is an HTTP POST request to the URL `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Query/DialogExpression?DialogId={{SearchDialogId}}`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+  - SearchDialogId: The ID of the search dialog this query will use
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Condition": [
+          {
+              "DBName": "COMPANY_NAME",
+              "Value": [
+                  "US-Steel"
+              ]
+          },
+          {
+              "DBName": "DOCUMENT_DATE",
+              "Value": [
+                  "2010-03-01",
+                  "{{CurrentDate}}"
+              ]
+          }
+      ],
+      "AdditionalCabinets": [
+          "0242b887-0261-473d-aa59-96eb5cd5f709",
+      ],
+      "SortOrder": [
+          {
+              "Field": "DOCUMENT_TYPE",
+              "Direction": "Desc"
+          }
+      ],
+      "ForceRefresh": true,
+      "Operation": "And",
+      "AdditionalResultFields": [],
+      "Start": 0,
+      "Count": 100,
+      "IncludeSuggestions": false
+  }
+  
+   ```
+  
+  This object specifies the search criteria to be used when querying for a document in DocuWare. Here are the details for each field in the object:
+  
+  - "Condition" is an array of objects that specifies the search criteria to be used for the query. Each object in the array represents a separate search condition, and contains the following fields:
+  - "DBName" is a string that represents the name of the database field being searched.
+  - "Value" is an array of strings that represents the search value(s) to be used for the specified database field. Note that multiple search values provided for a single database field are interpreted as an OR operation.
+  - "AdditionalCabinets" is an array of strings that represents the ID(s) of any additional FileCabinets to search, in addition to the primary FileCabinet specified in the query endpoint URL.
+  - "SortOrder" is an array of objects that specifies the sorting criteria to be used for the query. Each object in the array represents a separate field to sort by, and contains those fields.
+  - "Field" is a string that represents the name of the database field to sort by.
+  - "Direction" is a string that specifies the direction of the sort, either "Asc" for ascending or "Desc" for descending.
+  - "ForceRefresh" is a boolean flag that indicates whether to force a refresh of the cached search results.
+  - "Operation" is a string that specifies the boolean operation to be used when evaluating the search conditions in the "Condition" array. In this case, the value "And" indicates that the query should return results that match all of the specified search conditions.
+  - "AdditionalResultFields" is an array of strings that specifies any additional database fields to include in the query results.
+  - "Start" is an integer that represents the index of the first document to include in the query results.
+  - "Count" is an integer that represents the maximum number of documents to include in the query results.
+  - "IncludeSuggestions" is a boolean flag that indicates whether to include query suggestions in the response.  
+      Note that the specific fields used in the "Condition" array will depend on the fields available in the database being searched.
+      
+  
+  ### Response
+  
+  The response returned by the execution of this endpoint has a status code of 200. The response body contains the following information:
+  
+  - `Count`: An object that indicates if there are more results available and if the query exceeded the limit. The `Value` property represents the number of items returned.
+  - `Items`: An array of objects representing the queried dialog expressions. Each item contains the following properties:
+      - `FileCabinetId`: The ID of the file cabinet.
+      - `Fields`: An array of objects representing the fields of the dialog expression. Each field object contains the following properties:
+          - `SystemField`: Indicates if the field is a system field.
+          - `FieldName`: The name of the field.
+          - `FieldLabel`: The label of the field.
+          - `IsNull`: Indicates if the field is null.
+          - `ReadOnly`: Indicates if the field is read-only.
+          - `Item`: The item value of the field.
+          - `ItemElementName`: The element name of the item value.
+      - `Flags`: An object that represents various flags associated with the dialog expression. The available flags are:
+          - `IsCold`: Indicates if the dialog expression is cold.
+          - `IsDBRecord`: Indicates if the dialog expression is a database record.
+          - `IsCheckedOut`: Indicates if the dialog expression is checked out.
+          - `IsCopyRightProtected`: Indicates if the dialog expression is copyright protected.
+          - `IsVoiceAvailable`: Indicates if voice is available for the dialog expression.
+          - `HasAppendedDocuments`: Indicates if the dialog expression has appended documents.
+          - `IsProtected`: Indicates if the dialog expression is protected.
+          - `IsDeleted`: Indicates if the dialog expression is deleted.
+          - `IsEmail`: Indicates if the dialog expression is an email.
+      - `Links`: An array of objects representing the links associated with the dialog expression. Each link object contains the following properties:
+          - `rel`: The relationship of the link.
+          - `href`: The URL of the link.
+      - `Sections`: An array representing the sections of the dialog expression.
+      - `ContentType`: The content type of the dialog expression.
+      - `HaveMoreTotalPages`: Indicates if there are more total pages available.
+      - `HasTextAnnotation`: Indicates if the dialog expression has text annotations.
+      - `HasXmlDigitalSignatures`: Indicates if the dialog expression has XML digital signatures.
+      - `AnnotationsPreview`: Indicates if the dialog expression has annotations preview.
+      - `TotalPages`: The total number of pages.
+      - `Id`: The ID of the dialog expression.
+      - `Title`: The title of the dialog expression.
+      - `LastModified`: The last modified date of the dialog expression.
+      - `LastModifiedSpecified`: Indicates if the last modified date is specified.
+      - `CreatedAt`: The creation date of the dialog expression.
+      - `CreatedAtSpecified`: Indicates if the creation date is specified.
+      - `FileSize`: The file size of the dialog expression.
+      - `SectionCount`: The number of sections in the dialog expression.
+      - `IntellixTrust`: The Intellix trust of the dialog expression.
+      - `VersionStatus`: The version status of the dialog expression.
+  
+  Please note that specific values are not included in this description for security and privacy reasons. Make sure to replace the placeholders in the request URL with the actual values when making the API call.
+}

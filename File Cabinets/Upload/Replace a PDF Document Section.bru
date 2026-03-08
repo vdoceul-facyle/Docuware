@@ -1,0 +1,47 @@
+meta {
+  name: Replace a PDF Document Section
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections/{{SectionId}}/Data?fileName={{Filename}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  fileName: {{Filename}}
+}
+
+headers {
+  Content-Type: application/pdf
+  Content-Disposition: file; filename={{Filename}}
+  X-File-ModifiedDate: 2020-08-26T00:00:00.000Z
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  ### Replace Document Section
+  
+  This endpoint allows you to replace a specific section with a new file in the specified document.
+  
+  #### Request Parameters
+  
+  - `FileCabinetId` (path): The unique identifier of the file cabinet.
+  - `SectionId` (path): The identifier of the section where the file will be added.
+  - `fileName` (query): The name of the file being added.
+      
+  
+  #### Request Body
+  
+  The file to be added to the section.
+  
+  #### Response
+  
+  Upon a successful execution, the response will include the status code `200` and the content type `application/json`. The response body will contain information about the signature status, pages, thumbnails, links, file details, and annotations related to the added file.
+}

@@ -1,0 +1,139 @@
+meta {
+  name: Create Data Record
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+  ~X-File-ModifiedDate: 2020-08-26T00:00:00.000Z
+}
+
+body:json {
+  {
+      "Fields": [
+          {
+              "FieldName": "{{DocumentTypeField}}",
+              "Item": "{{DocumentTypeValue}}"
+          }
+      ]
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+  bru.setEnvVar("DataRecordId", response.Id);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to add a data record to a specific file cabinet. You need to make an HTTP POST request to the following URL: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents`.
+  
+  The request should include the necessary parameters to identify the file cabinet and the data record to be added. The response will provide information about the added data record, including its ID, fields, flags, version, links, sections, content type, annotations, total pages, title, and other metadata.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Fields": [
+          {
+              "FieldName": "DOCUMENT_TYPE",
+              "Item": "Test"
+          }
+      ]
+  }
+  
+   ```
+  
+  This object specifies the data to be used when creating a new data record in DocuWare. Here are the details for each field in the object:
+  
+  - "Fields" is an array of objects that represents the data fields to be included in the new data record. Each object in the array contains the following fields:
+      - "FieldName" is a string that represents the name of the data field to be included in the new data record.
+      - "Item" is a string that represents the value to be assigned to the data field in the new data record.
+  
+  Note that the specific data fields used will depend on the fields available in the database being used.
+  
+  ### Response
+  
+  Here is an example of the response received from the execution of this request:
+  
+  ```
+  Status: 200
+  {
+    "FileCabinetId": "",
+    "Fields": [
+      {
+        "SystemField": true,
+        "FieldName": "",
+        "FieldLabel": "",
+        "IsNull": true,
+        "ReadOnly": true,
+        "Item": 0,
+        "ItemElementName": ""
+      }
+    ],
+    "Flags": {
+      "IsCold": true,
+      "IsDBRecord": true,
+      "IsCheckedOut": true,
+      "IsCopyRightProtected": true,
+      "IsVoiceAvailable": true,
+      "HasAppendedDocuments": true,
+      "IsProtected": true,
+      "IsDeleted": true,
+      "IsEmail": true
+    },
+    "Version": {
+      "Major": 0,
+      "Minor": 0
+    },
+    "Links": [
+      {
+        "rel": "",
+        "href": ""
+      }
+    ],
+    "Sections": [],
+    "ContentType": "",
+    "HaveMoreTotalPages": true,
+    "HasTextAnnotation": true,
+    "HasXmlDigitalSignatures": true,
+    "AnnotationsPreview": true,
+    "TotalPages": 0,
+    "Id": 0,
+    "Title": "",
+    "LastModified": "",
+    "LastModifiedSpecified": true,
+    "CreatedAt": "",
+    "CreatedAtSpecified": true,
+    "FileSize": 0,
+    "SectionCount": 0,
+    "IntellixTrust": "",
+    "VersionStatus": ""
+  }
+  
+   ```
+  
+  Please note that the response may contain additional properties specific to your application.
+  
+  Make sure to provide the necessary information in the request to successfully add a data record to the specified file cabinet.
+}

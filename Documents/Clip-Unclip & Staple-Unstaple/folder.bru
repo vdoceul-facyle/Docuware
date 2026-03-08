@@ -1,0 +1,19 @@
+meta {
+  name: Clip/Unclip & Staple/Unstaple
+  seq: 3
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("DocumentTrayId") !== undefined && bru.getEnvVar("DocumentTrayId") !== null) === false || bru.getEnvVar("DocumentTrayId") === "") {        
+          throw new Error("DocumentTrayId is empty or does not exist. Please ensure it exists and run the 'Get All File Cabinets and Document Trays' request.");
+  }
+  
+}
+
+docs {
+  This folder provides examples of requests that handle clipping, unclipping, stapling and unstapling documents.
+}

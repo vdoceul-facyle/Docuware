@@ -1,0 +1,69 @@
+meta {
+  name: Delete Document
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json, text/javascript, */*; q=0.01
+  Content-Type: application/json
+  X-Requested-With: XMLHttpRequest
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("FileCabinetId") !== undefined && bru.getEnvVar("FileCabinetId") !== null) === false || bru.getEnvVar("FileCabinetId") === "") {        
+          throw new Error("FileCabinetId is empty or does not exist. Please ensure it exists and run the 'Get All File Cabinets and Document Trays' request.");
+  }
+  
+  if ((bru.getEnvVar("DocumentId") !== undefined && bru.getEnvVar("DocumentId") !== null) === false || bru.getEnvVar("DocumentId") === "") {        
+          throw new Error("DocumentId is empty or does not exist. Please ensure it exists and run the 'Get Documetns from a File Cabinet' request.");
+  }
+}
+
+script:post-response {
+  if (bru.getEnvVar("DocumentId") === bru.getEnvVar("DataRecordId"))
+  {
+      bru.setEnvVar("DataRecordId", "");
+  }
+  
+  bru.setEnvVar("DocumentId", "");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint is used to delete a specific document from a file cabinet in the specified platform. The document is identified by its unique document ID, which is provided in the URL path.
+  
+  To delete a document, send an HTTP DELETE request to the following endpoint:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}
+  
+   ```
+  
+  ### Request Parameters
+  
+  - `ServerUrl` (string): The URL of the server where the platform is hosted.
+  - `Platform` (string): The name or identifier of the platform.
+  - `FileCabinetId` (string): The ID of the file cabinet from which the document will be deleted.
+  - `DocumentId` (string): The ID of the document to be deleted.
+      
+  
+  ### Response
+  
+  The API will respond with a status code indicating the success or failure of the delete operation. In a successful execution, the response has the following details:
+  
+  - Status: 200
+  - OK
+      
+  
+  Please note that the response may vary depending on the specific implementation of the API.
+}

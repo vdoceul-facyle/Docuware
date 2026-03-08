@@ -1,0 +1,110 @@
+meta {
+  name: Get a Specific Section
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections/{{SectionId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("SectionId") !== undefined && bru.getEnvVar("SectionId") !== null) === false || bru.getEnvVar("SectionId") === "") {        
+          throw new Error("SectionId is empty or does not exist. Please ensure it exists and run the 'Get Sections from a Document' request.");
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint retrieves information about a specific section of a document within a file cabinet on the specified platform.
+  
+  ## Request
+  
+  ### HTTP Request Method
+  
+  GET
+  
+  ### URL
+  
+  `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections/{{SectionId}}`
+  
+  ### Request Body
+  
+  This request does not require a request body.
+  
+  ## Response
+  
+  ### Status
+  
+  The request returns a status code of 200 if successful.
+  
+  ### Response Body
+  
+  The response body contains the following information:
+  
+  - `SignatureStatus`: An array indicating the signature status.
+  - `Pages`: An object containing an array of pages and links related to the pages.
+  - `Thumbnails`: An object containing an array of thumbnails and links related to the thumbnails.
+  - `Links`: An array of links related to the section.
+  - `Id`: The ID of the section.
+  - `ContentType`: The content type of the section.
+  - `HaveMorePages`: A boolean indicating if there are more pages available.
+  - `PageCount`: The count of pages in the section.
+  - `FileSize`: The size of the file.
+  - `OriginalFileName`: The original file name.
+  - `ContentModified`: The modified date of the content.
+  - `HasTextAnnotation`: A boolean indicating if the section has text annotation.
+  - `AnnotationsPreview`: A boolean indicating if annotations preview is available.
+      
+  
+  ## Example
+  
+  ``` json
+  {
+      "SignatureStatus": [""],
+      "Pages": {
+          "Page": [],
+          "Links": [
+              {
+                  "rel": "",
+                  "href": ""
+              }
+          ]
+      },
+      "Thumbnails": {
+          "Page": [],
+          "Links": [
+              {
+                  "rel": "",
+                  "href": ""
+              }
+          ]
+      },
+      "Links": [
+          {
+              "rel": "",
+              "href": ""
+          }
+      ],
+      "Id": "",
+      "ContentType": "",
+      "HaveMorePages": true,
+      "PageCount": 0,
+      "FileSize": 0,
+      "OriginalFileName": "",
+      "ContentModified": "",
+      "HasTextAnnotation": true,
+      "AnnotationsPreview": true
+  }
+  
+   ```
+}

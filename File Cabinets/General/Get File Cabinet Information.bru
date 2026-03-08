@@ -1,0 +1,47 @@
+meta {
+  name: Get File Cabinet Information
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint is used to retrieve information about a specific file cabinet. It is an HTTP GET request that should be made to the following URL: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}`.
+  
+  The response from the execution of this request has a status code of 200, indicating a successful response. The response body contains the following information:
+  
+  - `Links`: An array of objects representing links related to the file cabinet. Each object has a `rel` (relation) and `href` (URL) property.
+  - `Fields`: An array of objects representing the fields/columns of the file cabinet. Each field object contains various properties such as `TableFieldColumns`, `UsedAsDocumentName`, `Links`, `Scope`, `DWFieldType`, `Length`, `DBFieldName`, `DisplayName`, `DropLeadingZero`, `DropLeadingBlanks`, `NotEmpty`, and `Precision`.
+  - `Rights`: An array of strings representing the rights associated with the file cabinet.
+  - `ExtendedUserRights`: An object containing extended user rights information. An example of the response is a property `AllowViewAuditData` set to `true`.
+      
+  - `Color`: A string representing the color associated with the file cabinet.
+  - `Name`: A string representing the name of the file cabinet.
+  - `Id`: A string representing the unique identifier of the file cabinet.
+  - `IsBasket`: A boolean value indicating whether the file cabinet is a basket or not.
+  - `Usable`: A boolean value indicating whether the file cabinet is usable or not.
+  - `Default`: A boolean value indicating whether the file cabinet is the default file cabinet or not.
+  - `VersionManagement`: A string representing the version management setting of the file cabinet.
+  - `WindowsExplorerClientAccess`: A boolean value indicating whether the file cabinet can be accessed via Windows Explorer or not.
+  - `AddIndexEntriesInUpperCase`: A boolean value indicating whether the index entries should be added in uppercase or not.
+  - `DocumentAuditingEnabled`: A boolean value indicating whether document auditing is enabled for the file cabinet or not.
+  - `HasFullTextSupport`: A boolean value indicating whether the file cabinet has full-text support or not.
+      
+  
+  Please note that the specific values (if any) in the response have been omitted for security and privacy reasons.
+  
+  Please refer to the API documentation for more details on how to use this endpoint and the meaning of each property in the response.
+}

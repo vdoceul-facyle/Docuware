@@ -1,0 +1,137 @@
+meta {
+  name: Batch Append/Update Keyword Fields By Id
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Operations/BatchDocumentsUpdateFields
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/vnd.docuware.platform.batchappendkeywordvalues+json
+}
+
+body:json {
+  {
+      "DocId": [
+          309,
+          310
+      ],
+      "Keyword": [
+          "Value1",
+          "Value2"
+      ],
+      "FieldName": "ORDER_NUMBER",
+      "BreakOnError": false,
+      "StoreDialogId": "",
+      "ForceUpdate": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP POST request is used to update the fields of multiple documents in a file cabinet. The request should be made to the endpoint `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Operations/BatchDocumentsUpdateFields`.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "DocId": [
+          309,
+          310
+      ],
+      "Keyword": [
+          "Value1",
+          "Value2"
+      ],
+      "FieldName": "ORDER_NUMBER",
+      "BreakOnError": false,
+      "StoreDialogId": "",
+      "ForceUpdate": true
+  }
+  
+   ```
+  
+  This object specifies the parameters to be used when performing a batch update on multiple documents in DocuWare. Here are the details for each field in the object:
+  
+  - "DocId" is an array of integers that represents the document IDs of the documents to be updated.
+  - "Keyword" is an array of strings that represents the keywords of the documents to be updated.
+  - "FieldName" is a string that represents the name of the field to be updated.
+  - "BreakOnError" is a boolean flag that indicates whether to stop the batch update process if an error is encountered.
+  - "StoreDialogId" is a string that represents the ID of the store dialog to be used when updating the documents.
+  - "ForceUpdate" is a boolean flag that indicates whether to force the update of all documents, even if no changes were made to their field data.
+      
+  
+  ### Response
+  
+  The response from the execution of this request has a status code of 200, indicating a successful operation. The response body contains an "Item" array, which includes information about the updated documents. Each item in the array has a "Document" object, which represents a document in the file cabinet. The "Document" object contains the following properties:
+  
+  - "FileCabinetId": The ID of the file cabinet to which the document belongs.
+  - "Fields": An array of field objects representing the updated fields of the document. Each field object has the following properties:
+      - "SystemField": A boolean indicating whether the field is a system field.
+      - "FieldName": The name of the field.
+      - "FieldLabel": The label of the field.
+      - "IsNull": A boolean indicating whether the field value is null.
+      - "ReadOnly": A boolean indicating whether the field is read-only.
+      - "Item": The value of the field.
+      - "ItemElementName": The element name of the field value.
+  
+  The "Document" object also has a "Flags" object, which contains various flags indicating the properties of the document. The available flags are:
+  
+  - "IsCold": A boolean indicating whether the document is cold.
+  - "IsDBRecord": A boolean indicating whether the document is a database record.
+  - "IsCheckedOut": A boolean indicating whether the document is checked out.
+  - "IsCopyRightProtected": A boolean indicating whether the document is copy-right protected.
+  - "IsVoiceAvailable": A boolean indicating whether the document has voice available.
+  - "HasAppendedDocuments": A boolean indicating whether the document has appended documents.
+  - "IsProtected": A boolean indicating whether the document is protected.
+  - "IsDeleted": A boolean indicating whether the document is deleted.
+  - "IsEmail": A boolean indicating whether the document is an email.
+      
+  
+  The "Document" object also has a "Version" object, which represents the version of the document. It has the following properties:
+  
+  - "Major": The major version number.
+  - "Minor": The minor version number.
+      
+  
+  Other properties of the "Document" object include:
+  
+  - "Sections": An array of section objects representing the sections of the document.
+  - "ContentType": The content type of the document.
+  - "HaveMoreTotalPages": A boolean indicating whether there are more total pages in the document.
+  - "HasTextAnnotation": A boolean indicating whether the document has text annotations.
+  - "HasXmlDigitalSignatures": A boolean indicating whether the document has XML digital signatures.
+  - "AnnotationsPreview": A boolean indicating whether the document has an annotations preview.
+  - "TotalPages": The total number of pages in the document.
+  - "Id": The ID of the document.
+  - "LastModified": The last modified date of the document.
+  - "LastModifiedSpecified": A boolean indicating whether the last modified date is specified.
+  - "CreatedAt": The creation date of the document.
+  - "CreatedAtSpecified": A boolean indicating whether the creation date is specified.
+  - "FileSize": The size of the document file.
+  - "SectionCount": The number of sections in the document.
+  - "IntellixTrust": The IntellixTrust of the document.
+  - "VersionStatus": The version status of the document.
+      
+  
+  The response also includes a "SuccessCount" property, which indicates the number of documents that were successfully updated.
+  
+  Please note that the values of specific properties in the request or response have been omitted for security and privacy reasons.
+}

@@ -1,0 +1,44 @@
+meta {
+  name: Get Document Workflow History
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/WorkflowHistory
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  const response = res.getBody();
+  bru.setEnvVar("WorkflowId", response.InstanceHistory[0].WorkflowId);
+  bru.setEnvVar("WorkflowInstanceId", response.InstanceHistory[0].Id);
+  
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint retrieves the workflow history of a specific document in a file cabinet. The workflow history provides information about the various actions and steps that have been taken on the document within the workflow process.
+  
+  To retrieve the workflow history, make an HTTP GET request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/WorkflowHistory
+  
+   ```
+  
+  Replace `{{ServerUrl}}` with the base URL of the server, `{{Platform}}` with the platform version, `{{FileCabinetId}}` with the ID of the file cabinet, and `{{DocumentId}}` with the ID of the document.
+  
+  The response to this request will have a status code of 200, indicating a successful request. The response will be in XML format and will contain the workflow document history. However, the provided response does not contain any specific information about the workflow history.
+  
+  Please note that this endpoint requires proper authentication and authorization to access the workflow history of a document.
+}

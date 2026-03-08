@@ -1,0 +1,34 @@
+meta {
+  name: Append a Single PDF to a Document
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections?DocId={{DocumentId}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  DocId: {{DocumentId}}
+}
+
+headers {
+  Content-Type: application/pdf
+  Content-Disposition: file; filename={{Filename}}
+  X-File-ModifiedDate: 2020-08-26T00:00:00.000Z
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP POST request is used to add a new section to a specific document in a file cabinet within a platform, identified by the provided FileCabinetId. The request includes the DocumentId as a query parameter. The payload contains the file to be added as a section.
+  
+  The response to the request returns a status code of 200, indicating a successful operation. The response body includes information about the signature status, pages, thumbnails, links, ID, content type, page count, file size, original file name, content modification status, and text annotation details.
+  
+  The "SignatureStatus" array indicates the signature status, while the "Pages" and "Thumbnails" objects provide details about the pages and thumbnails of the added section. The "Links" array contains related links, and additional information such as ID, content type, file size, original file name, content modification, and text annotation details are also included in the response.
+}

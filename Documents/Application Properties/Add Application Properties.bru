@@ -1,0 +1,110 @@
+meta {
+  name: Add Application Properties
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/DocumentApplicationProperties
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "DocumentApplicationProperty": [
+          {
+              "Name": "Key1",
+              "Value": "Key 1 Value"
+          },
+          {
+              "Name": "Key2",
+              "Value": "Key 2 Value"
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to add document application properties to a specific document in a file cabinet.
+  
+  To add a document application property, you need to make an HTTP POST request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/DocumentApplicationProperties
+  
+   ```
+  
+  The request should include the necessary parameters and their values.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+  - DocumentId: The ID of the document.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "DocumentApplicationProperty": [
+          {
+              "Name": "Key1",
+              "Value": "Key 1 Value"
+          },
+          {
+              "Name": "Key2",
+              "Value": "Key 2 Value"
+          }
+      ]
+  }
+  
+   ```
+  
+  This is a JSON request body used to set or update the custom document application properties associated with a document in DocuWare through the {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/DocumentApplicationProperties endpoint. It includes the following key-value pairs:
+  
+  - "DocumentApplicationProperty": An array of objects representing the custom document application properties to be updated. In this example, the array contains two properties: "Key1" and "Key2".
+      
+      - "Name": A string value representing the name of the property. In this example, the first property's Name is set to "Key1".
+          
+      - "Value": A string value representing the value of the property. In this example, the first property's Value is set to "Key 1 Value".
+          
+  
+  The "DocumentApplicationProperty" array can include multiple key-value pairs if you want to update multiple custom document application properties at once. Note that any existing custom document application properties not included in the request will remain unchanged.  
+  Custom document application properties can be used to store additional information about a document beyond the standard metadata fields in DocuWare. They can also be used to implement custom workflow and business logic.
+  
+  ### Response
+  
+  The response to the request will have a status code of 200, indicating a successful operation. The response body will contain a JSON object with the following structure:
+  
+  ``` json
+  {
+      "DocumentApplicationProperty": [
+          {
+              "Name": "",
+              "Value": ""
+          }
+      ]
+  }
+  
+   ```
+  
+  The `DocumentApplicationProperty` array will contain the newly added document application property. Each property will have a `Name` and `Value` field, which can be used to identify and retrieve the property in future requests.
+  
+  Please note that you need to replace the placeholders `{{ServerUrl}}`, `{{Platform}}`, `{{FileCabinetId}}`, and `{{DocumentId}}` with the actual values specific to your use case.
+  
+  Make sure to include the necessary authentication headers and provide the required permissions to access and modify the document application properties.
+}

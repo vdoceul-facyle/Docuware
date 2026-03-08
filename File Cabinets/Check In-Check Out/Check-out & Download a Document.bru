@@ -1,0 +1,53 @@
+meta {
+  name: Check-out & Download a Document
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/CheckoutToFileSystem
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  var contentDisposition = res.getHeader("Content-Disposition");
+  bru.setEnvVar("CheckoutName", contentDisposition.split("attachment; filename=").pop());
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint is used to checkout a document from a file cabinet and save it to the file system. The document is identified by the `FileCabinetId` and `DocumentId` parameters in the URL.
+  
+  To checkout a document, send an HTTP POST request to `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}Documents/{{DocumentId}}/CheckoutToFileSystem`.
+  
+  The response to this request will have a status code of 200, indicating a successful checkout. The response body will contain a JSON object with a `Links` property. The `Links` property is an array of objects, where each object represents a link related to the checked out document. Each link object has two properties: `rel` and `href`. The `rel` property represents the relationship of the link, and the `href` property contains the URL of the link.
+  
+  Here is an example response for this request:
+  
+  ``` json
+  {
+    "Links": [
+      {
+        "rel": "",
+        "href": ""
+      }
+    ]
+  }
+  
+   ```
+  
+  Please note that the actual values for `rel` and `href` may vary depending on the specific document and file cabinet being checked out.
+  
+  Notes:
+  
+  - Version management must be enabled for the specified file cabinet.
+  - The generated file name for the checked out document will be contained in the "Content-Disposition" header. You must use this filename if storing the document to the file system.
+}

@@ -1,0 +1,71 @@
+meta {
+  name: Get Select Lists
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Query/SelectListExpression?DialogId={{SearchDialogId}}&FieldName=DOCUMENT_TYPE
+  body: json
+  auth: inherit
+}
+
+params:query {
+  DialogId: {{SearchDialogId}}
+  FieldName: DOCUMENT_TYPE
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  {
+    "ValuePrefix": "",
+    "Limit": 100,
+    "Typed": false,
+    "ExcludeExternal": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP POST request is used to query and select a list expression from a specific file cabinet on the given platform. The request includes the DialogId and FieldName parameters in the URL, and the payload in the raw request body type. The ValuePrefix, Limit, Typed, and ExcludeExternal are the properties included in the payload.
+  
+  ### Request Body
+  
+  - ValuePrefix (string): Prefix value for the query
+  - Limit (number): Limit for the query
+  - Typed (boolean): Indicates if the query is typed
+  - ExcludeExternal (boolean): Indicates whether to exclude external values
+      
+  
+  #### Example
+  
+  ``` json
+  {
+      "ValuePrefix":"",
+      "Limit":0,
+      "Typed":true,
+      "ExcludeExternal":true
+  }
+  
+   ```
+  
+  ### Response
+  
+  The response to the request has a status code of 200, and the body includes an array of values under the key "Value".
+  
+  #### Example
+  
+  ``` json
+  {
+      "Value":[""]
+  }
+  
+   ```
+}

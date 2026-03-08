@@ -1,0 +1,19 @@
+meta {
+  name: General
+  seq: 1
+}
+
+auth {
+  mode: inherit
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("FileCabinetId") !== undefined && bru.getEnvVar("FileCabinetId") !== null) === false || bru.getEnvVar("FileCabinetId") === "") {        
+          throw new Error("FileCabinetId is empty or does not exist. Please ensure it exists and run the 'Get All File Cabinets and Document Trays' request.");
+  }
+  
+}
+
+docs {
+  This folder provides examples of requests that execute basic File Cabinet requests.
+}

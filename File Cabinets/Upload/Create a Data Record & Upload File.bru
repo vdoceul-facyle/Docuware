@@ -1,0 +1,141 @@
+meta {
+  name: Create a Data Record & Upload File
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Content-Type: multipart/form-data
+  X-File-ModifiedDate: 2020-08-26T00:00:00.000Z
+  Accept: application/json
+}
+
+body:multipart-form {
+  Document: @file(Index.json)
+  File[]: @file(DocuWare.postman_collection.json)
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to add documents to a specific file cabinet. It is an HTTP POST request that should be made to the following URL: `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents`.
+  
+  The request should include the necessary parameters to identify the file cabinet and the document to be added. The response will provide information about the added document, including its ID, title, file size, and other metadata.
+  
+  Here is an example of a successful response (Status: 200):
+  
+  ``` json
+  {
+    "FileCabinetId": "",
+    "Fields": [
+      {
+        "SystemField": true,
+        "FieldName": "",
+        "FieldLabel": "",
+        "IsNull": true,
+        "ReadOnly": true,
+        "Item": 0,
+        "ItemElementName": ""
+      }
+    ],
+    "Flags": {
+      "IsCold": true,
+      "IsDBRecord": true,
+      "IsCheckedOut": true,
+      "IsCopyRightProtected": true,
+      "IsVoiceAvailable": true,
+      "HasAppendedDocuments": true,
+      "IsProtected": true,
+      "IsDeleted": true,
+      "IsEmail": true
+    },
+    "Version": {
+      "Major": 0,
+      "Minor": 0
+    },
+    "Links": [
+      {
+        "rel": "",
+        "href": ""
+      }
+    ],
+    "Sections": [
+      {
+        "SignatureStatus": [""],
+        "Pages": {
+          "Page": []
+        },
+        "Thumbnails": {
+          "Page": []
+        },
+        "Links": [
+          {
+            "rel": "",
+            "href": ""
+          }
+        ],
+        "Id": "",
+        "ContentType": "",
+        "HaveMorePages": true,
+        "PageCount": 0,
+        "FileSize": 0,
+        "OriginalFileName": "",
+        "ContentModified": "",
+        "HasTextAnnotation": true,
+        "AnnotationsPreview": true
+      }
+    ],
+    "ContentType": "",
+    "HaveMoreTotalPages": true,
+    "HasTextAnnotation": true,
+    "HasXmlDigitalSignatures": true,
+    "AnnotationsPreview": true,
+    "TotalPages": 0,
+    "Id": 0,
+    "Title": "",
+    "LastModified": "",
+    "LastModifiedSpecified": true,
+    "CreatedAt": "",
+    "CreatedAtSpecified": true,
+    "FileSize": 0,
+    "SectionCount": 0,
+    "IntellixTrust": "",
+    "VersionStatus": ""
+  }
+  
+   ```
+  
+  Please note that the response may contain additional properties not mentioned in this example. The values of these properties may vary based on the specific document and file cabinet.
+  
+  If there are any errors or issues with the request, appropriate status codes and error messages will be returned.
+  
+  File Formats
+  
+  Index.json
+  
+  ``` json
+  {
+    "Fields": [
+      {
+        "FieldName": "DOCUMENT_TYPE",
+        "Item": "Test Document Type",
+        "ItemElementName": "String"
+      },
+      {
+        "FieldName": "COMPANY_NAME",
+        "Item": "Test Company Name",
+        "ItemElementName": "String"
+      }
+    ]
+  }
+  
+   ```
+}

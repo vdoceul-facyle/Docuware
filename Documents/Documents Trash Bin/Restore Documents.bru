@@ -1,0 +1,124 @@
+meta {
+  name: Restore Documents
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/TrashBin/BatchRestore
+  body: json
+  auth: inherit
+}
+
+headers {
+  accept: application/json, text/javascript, */*; q=0.01
+  content-type: application/json
+}
+
+body:json {
+  {
+      "Id": [
+          "{{DeletedDocumentId}}"
+      ]
+  }
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("DeletedDocumentId") !== undefined && bru.getEnvVar("DeletedDocumentId") !== null) === false || bru.getEnvVar("DeletedDocumentId") === "") {        
+          throw new Error("DeletedDocumentId is empty or does not exist. Please ensure it exists and run the 'Documents Trash Bin -> Get Documents' request.");
+  }
+}
+
+script:post-response {
+  bru.setEnvVar("DeletedDocumentId", "");
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to restore multiple items from the trash bin in the specified platform. The items to be restored are sent in the request body.
+  
+  To restore multiple items, make a POST request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/TrashBin/BatchRestore
+  
+   ```
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Id": [
+          "tr_e44651fb-bcd8-4606-9fcf-f380a34e6f8d-484"
+      ]
+  }
+  
+   ```
+  
+  This is a JSON request body used to restore one or more deleted documents from the Trash Bin in DocuWare through the {{ServerUrl}}/{{Platform}}/TrashBin/BatchRestore endpoint. It includes the following key-value pairs:
+  
+  - "Id": An array of string values representing the IDs of the documents to be restored. In this example, the array contains one document ID: "tr_e44651fb-bcd8-4606-9fcf-f380a34e6f8d-484".  
+      The "Id" array can include multiple document IDs if you want to restore multiple documents in a batch. Note that in order to restore a document, the corresponding file cabinet and organization must still exist and the user must have sufficient permissions to perform the operation.
+      
+  
+  ### Response
+  
+  The response will contain information about the success or failure of the restoration process. The response body will have the following structure:
+  
+  ``` json
+  {
+    "FailedItems": [
+      {
+        "Id": "item_id",
+        "ErrorMessage": "error_message"
+      },
+      ...
+    ],
+    "SuccessCount": success_count
+  }
+  
+   ```
+  
+  The `FailedItems` array will contain objects representing the items that failed to be restored. Each object will have an `Id` property, which is the ID of the failed item, and an `ErrorMessage` property, which provides information about the error that occurred during the restoration process.
+  
+  The `SuccessCount` property will indicate the number of items that were successfully restored.
+  
+  #### Example
+  
+  Request body:
+  
+  ``` json
+  {
+    "itemIds": ["item_id1", "item_id2"]
+  }
+  
+   ```
+  
+  Response body:
+  
+  ``` json
+  {
+    "FailedItems": [
+      {
+        "Id": "item_id1",
+        "ErrorMessage": "Error message for item_id1"
+      }
+    ],
+    "SuccessCount": 1
+  }
+  
+   ```
+  
+  In this example, one item failed to be restored with the ID "item_id1", and the success count is 1.
+}

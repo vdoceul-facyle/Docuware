@@ -1,0 +1,54 @@
+meta {
+  name: 1. Get Responsible Identity Service
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Home/IdentityServiceInfo
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~: 
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  const identityServiceInfo = res.getBody();
+  bru.setEnvVar("IdentityServiceUrl", identityServiceInfo.IdentityServiceUrl);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint retrieves information about the Identity Service in the DocuWare Platform. It sends an HTTP GET request to the URL `{{ServerUrl}}/DocuWare/Platform/Home/IdentityServiceInfo`.
+  
+  ### Request
+  
+  The request does not require any parameters.
+  
+  ### Response
+  
+  The response will be in JSON format and will have the following properties:
+  
+  - `IdentityServiceUrl`: The URL of the Identity Service in the DocuWare Platform.
+  - `RefreshTokenSupported`: A boolean value indicating whether the Identity Service supports refresh tokens.
+      
+  
+  Example response:
+  
+  ``` antlr4
+  {
+      "IdentityServiceUrl": "",
+      "RefreshTokenSupported": true
+  }
+  
+   ```
+}

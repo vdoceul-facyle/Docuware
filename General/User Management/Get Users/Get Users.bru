@@ -1,0 +1,72 @@
+meta {
+  name: Get Users
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Organization/Users?Active=&Name=
+  body: none
+  auth: inherit
+}
+
+params:query {
+  Active: 
+  Name: 
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  const response = res.getBody();
+  const selectedUser = response.User.find(user => { return user.Name === bru.getEnvVar("Username"); });
+  if (selectedUser !== undefined) {
+      bru.setEnvVar("UserId", selectedUser.Id);
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to retrieve information about the users in an organization.
+  
+  To make a request, send an HTTP GET request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/Organization/Users
+  
+   ```
+  
+  ### Response
+  
+  The API will respond with a status code of 200 if the request is successful. The response body will contain an array of user objects, with each object representing a user in the organization.
+  
+  Each user object will have the following properties:
+  
+  - `IsHighSecurity` (boolean): Indicates whether the user has high security settings enabled.
+  - `EMail` (string): The email address associated with the user.
+  - `DefaultWebBasket` (string): The default document tray for the user.
+      
+  - `OutOfOffice` (object): An object representing the out-of-office status for the user.
+      - `IsOutOfOffice` (boolean): Indicates whether the user is currently out of office.
+      - `StartDateTime` (string): The start date and time of the out-of-office period.
+      - `StartDateTimeSpecified` (boolean): Indicates whether the start date and time is specified.
+      - `EndDateTimeSpecified` (boolean): Indicates whether the end date and time is specified.
+  - `Links` (array): An array of link objects associated with the user.
+      - `rel` (string): The relationship of the link.
+      - `href` (string): The URL of the link.
+  - `Id` (string): The unique identifier of the user.
+  - `Name` (string): The name of the user.
+  - `FirstName` (string): The first name of the user.
+  - `LastName` (string): The last name of the user.
+  - `DBName` (string): The name of the database associated with the user.
+  - `Active` (boolean): Indicates whether the user is active.
+      
+  
+  Please note that the response may contain multiple user objects, depending on the number of users in the organization.
+}

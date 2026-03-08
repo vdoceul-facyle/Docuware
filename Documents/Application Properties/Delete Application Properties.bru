@@ -1,0 +1,97 @@
+meta {
+  name: Delete Application Properties
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/DocumentApplicationProperties
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "DocumentApplicationProperty": [
+          {
+              "Name": "Key2",
+              "Value": ""
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to remove document application properties to a specific document in a file cabinet.
+  
+  To remove a document application property, send an HTTP POST request to the following endpoint:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/DocumentApplicationProperties
+  
+   ```
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - FileCabinetId: The ID of the file cabinet containing the document.
+  - DocumentId: The ID of the document.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "DocumentApplicationProperty": [
+          {
+              "Name": "Key2",
+              "Value": ""
+          }
+      ]
+  }
+  
+   ```
+  
+  This is a JSON request body used to delete a custom document application property associated with a document in DocuWare through the {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/DocumentApplicationProperties endpoint. It includes the following key-value pairs:
+  
+  - "DocumentApplicationProperty": An array of objects representing the custom document application properties to be deleted. In this example, the array contains one property: "Key2".
+      
+      - "Name": A string value representing the name of the property. In this example, the property to be deleted is identified by its Name being set to "Key2".
+          
+      - "Value": A null or empty string value, which effectively deletes the existing value of the property.
+          
+  
+  Note that this request will only delete the "Key2" custom document application property, any other custom properties will remain unchanged. Also, if a custom document application property that doesn't exists is passed in the request, it will not change the existing document.
+  
+  ### Response
+  
+  The API will respond with a status code of 200 if the document application property is successfully removed. The response body will be in the following format:
+  
+  ``` json
+  {
+    "DocumentApplicationProperty": [
+      {
+        "Name": "",
+        "Value": ""
+      }
+    ]
+  }
+  
+   ```
+  
+  Please note that the values for `Name` and `Value` will be empty in the response.
+  
+  Make sure to replace the placeholders (`{{ServerUrl}}`, `{{Platform}}`, `{{FileCabinetId}}`, and `{{DocumentId}}`) in the endpoint URL with the actual values specific to your application.
+}

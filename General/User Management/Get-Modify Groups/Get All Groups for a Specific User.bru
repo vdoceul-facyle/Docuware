@@ -1,0 +1,62 @@
+meta {
+  name: Get All Groups for a Specific User
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Organization/UserGroups?UserId={{UserId}}&Active&Name
+  body: json
+  auth: inherit
+}
+
+params:query {
+  UserId: {{UserId}}
+  Active: 
+  Name: 
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("UserId") !== undefined && bru.getEnvVar("UserId") !== null) === false || bru.getEnvVar("UserId") === "") {        
+          throw new Error("UserId is empty or does not exist. Please ensure it exists and run the 'Get All Users' request");
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint makes an HTTP GET request to retrieve user groups within an organization. The request should be made to {{ServerUrl}}/{{Platform}}/Organization/UserGroups, with the UserId, Active, and Name as query parameters.
+  
+  ### Query Parameters
+  
+  - UserId: The ID of the user for whom the groups are being retrieved.
+  - Active: Indicates the active status of the user groups.
+  - Name: Filters the user groups by name.
+      
+  
+  ### Response
+  
+  The endpoint returns a JSON object with an array of "Item" containing the details of the user groups, including their Id, Name, and Active status.
+  
+  Example Response:
+  
+  ``` json
+  {
+      "Item": [
+          {
+              "Id": "",
+              "Name": "",
+              "Active": true
+          }
+      ]
+  }
+  
+   ```
+}

@@ -1,0 +1,73 @@
+meta {
+  name: Append File(s) to a Data Record
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DataRecordId}}
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Content-Type: multipart/form-data
+  X-File-ModifiedDate: 2020-08-26T00:00:00.000Z
+  Accept: application/json
+}
+
+body:multipart-form {
+  File[]: @file(TestDocument.pdf)
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("DataRecordId") !== undefined && bru.getEnvVar("DataRecordId") !== null) === false || bru.getEnvVar("DataRecordId") === "") {        
+          throw new Error("DataRecordId is empty or does not exist. Please ensure it exists and run the 'Create Data Record' request.");
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to add a document to a specific file cabinet and data record. It is an HTTP POST request that should be made to `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DataRecordId}}`.
+  
+  ### Request Parameters
+  
+  - `ServerUrl` (required): The URL of the server where the API is hosted.
+  - `Platform` (required): The platform on which the file cabinet is hosted.
+  - `FileCabinetId` (required): The unique identifier of the file cabinet where the document will be added.
+  - `DataRecordId` (required): The unique identifier of the data record to which the document will be associated.
+      
+  
+  ### Response
+  
+  The response to this request will be a JSON object with the following properties:
+  
+  - `SignatureStatus` (array): An array that indicates the signature status of the document.
+  - `Pages` (object): An object that contains information about the pages of the document.
+      - `Page` (array): An array of page objects, each representing a page in the document.
+      - `Links` (array): An array of link objects, each representing a link related to the pages.
+          - `rel` (string): The relationship of the link.
+          - `href` (string): The URL of the link.
+  - `Thumbnails` (object): An object that contains information about the thumbnails of the document.
+      - `Page` (array): An array of thumbnail objects, each representing a thumbnail of a page in the document.
+      - `Links` (array): An array of link objects, each representing a link related to the thumbnails.
+          - `rel` (string): The relationship of the link.
+          - `href` (string): The URL of the link.
+  - `Links` (array): An array of link objects, each representing a link related to the document.
+      - `rel` (string): The relationship of the link.
+      - `href` (string): The URL of the link.
+  - `Id` (string): The unique identifier of the document.
+  - `ContentType` (string): The content type of the document.
+  - `HaveMorePages` (boolean): Indicates whether there are more pages in the document.
+  - `PageCount` (number): The total number of pages in the document.
+  - `FileSize` (number): The size of the document file in bytes.
+  - `OriginalFileName` (string): The original file name of the document.
+  - `ContentModified` (string): The date and time when the content of the document was last modified.
+  - `HasTextAnnotation` (boolean): Indicates whether the document has text annotations.
+      
+  
+  Please note that specific values like names, emails, and URLs are not included in the response description for security reasons. The actual response may contain additional properties not mentioned here.
+}

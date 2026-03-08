@@ -1,0 +1,98 @@
+meta {
+  name: Get all File Cabinets and Document Trays
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets?OrgId={{OrgId}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  OrgId: {{OrgId}}
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  const response = res.getBody();
+  
+  var selectedDocumentTray = response.FileCabinet.find(documentTray => { return documentTray.Name === bru.getEnvVar("DocumentTrayName");});
+  if (selectedDocumentTray === undefined)
+  {
+      selectedDocumentTray = response.FileCabinet.find(documentTray => { return documentTray.IsBasket === true && documentTray.Default === true});
+  }
+  bru.setEnvVar("DocumentTrayId", selectedDocumentTray.Id);
+  
+  var selectedFileCabinet = response.FileCabinet.find(fileCabinet => { return fileCabinet.Name === bru.getEnvVar("FileCabinetName");});
+  if (selectedFileCabinet === undefined)
+  {    
+      selectedFileCabinet = response.FileCabinet[0];
+  }
+  bru.setEnvVar("FileCabinetId", selectedFileCabinet.Id);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to retrieve a list of file cabinets for a specific organization. The file cabinets represent a collection of files or documents stored in the system.
+  
+  To retrieve the list of file cabinets, make an HTTP GET request to the following URL: `{{ServerUrl}}/{{Platform}}/FileCabinets?orgid={{OrgId}}`.
+  
+  The response to this request will be a JSON object with a `FileCabinet` property. The `FileCabinet` property contains an array of file cabinet objects, each representing a file cabinet in the system.
+  
+  Each file cabinet object has the following properties:
+  
+  - `Links`: An array of links associated with the file cabinet. Each link object has a `rel` (relation) and `href` (URL) property.
+  - `Color`: The color associated with the file cabinet.
+  - `Name`: The name of the file cabinet.
+  - `Id`: The unique identifier of the file cabinet.
+  - `IsBasket`: A boolean value indicating whether the file cabinet is a basket.
+  - `Usable`: A boolean value indicating whether the file cabinet is usable.
+  - `Default`: A boolean value indicating whether the file cabinet is the default file cabinet.
+  - `VersionManagement`: The version management setting for the file cabinet.
+  - `WindowsExplorerClientAccess`: A boolean value indicating whether the file cabinet can be accessed using the Windows Explorer client.
+  - `AddIndexEntriesInUpperCase`: A boolean value indicating whether index entries should be added in uppercase.
+  - `DocumentAuditingEnabled`: A boolean value indicating whether document auditing is enabled for the file cabinet.
+  - `HasFullTextSupport`: A boolean value indicating whether the file cabinet has full-text support.
+      
+  
+  Please note that the response may include additional properties not mentioned here, but these are the properties that are guaranteed to be present.
+  
+  Here is an example response for this request:
+  
+  ``` json
+  {
+    "FileCabinet": [
+      {
+        "Links": [
+          {
+            "rel": "",
+            "href": ""
+          }
+        ],
+        "Color": "",
+        "Name": "",
+        "Id": "",
+        "IsBasket": true,
+        "Usable": true,
+        "Default": true,
+        "VersionManagement": "",
+        "WindowsExplorerClientAccess": true,
+        "AddIndexEntriesInUpperCase": true,
+        "DocumentAuditingEnabled": true,
+        "HasFullTextSupport": true
+      }
+    ]
+  }
+  
+   ```
+  
+  Please note that the values in the example response are placeholders and may not reflect the actual values returned by the API.
+}

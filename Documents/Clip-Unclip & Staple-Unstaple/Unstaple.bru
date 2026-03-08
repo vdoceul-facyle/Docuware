@@ -1,0 +1,165 @@
+meta {
+  name: Unstaple
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{DocumentTrayId}}/Operations/ContentDivide?docId={{MergedDocumentId}}
+  body: json
+  auth: inherit
+}
+
+params:query {
+  docId: {{MergedDocumentId}}
+}
+
+headers {
+  Accept: application/json, text/javascript, */*; q=0.01
+  Content-Type: application/json
+  X-Requested-With: XMLHttpRequest
+  Connection: keep-alive
+}
+
+body:json {
+  {
+      "Operation": "Unstaple",
+      "Force": false
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to divide the content of multiple documents within a specific document tray in the file cabinet. The divided content will be saved as a new document.
+  
+  To divide the content, you need to send an HTTP POST request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{DocumentTrayId}}/Operations/ContentMerge
+  
+   ```
+  
+  The request should include the necessary parameters and data required for the merge operation.
+  
+  ### Request Parameters
+  
+  The request URL should include the following parameters:
+  
+  - ServerUrl: The URL of the server hosting the file cabinet.
+  - Platform: The platform on which the file cabinet is hosted.
+  - DocumentTrayId: The ID of the document tray.
+      
+  
+  The request body needs to contain an object in this format:
+  
+  ``` json
+  {
+      "Documents": [
+          6,
+          7
+      ],
+      "Operation": "Clip",
+      "Force": false
+  }
+  
+   ```
+  
+  This is a request body in JSON format used to merge documents in DocuWare using the ContentMerge method. It includes the following key-value pairs:
+  
+  - "Documents": An array that contains the IDs of the documents to be merged. In this example, Documents contains the IDs of two documents: 6 and 7.
+  - "Operation": A string that specifies the type of merge operation to be performed. In this example, the value of Operation is "Clip", which means that the documents will be merged by clipping or cutting the pages from each document and merging them together.
+  - "Force": A boolean value that indicates whether conflicting settings such as page orientation and size between the documents should be overridden during the merge.  
+      If set to true, conflicting settings will be overridden with values from the source document.  
+      If set to false, conflicting settings will not be overridden and an error will be thrown if they are detected. In this example, Force is set to \`false
+      
+  
+  ### Response
+  
+  The response returned by the API endpoint will have a status code of 200, indicating a successful operation. The response body will contain information about the merged document.
+  
+  Here is an example of the response body:
+  
+  ``` json
+  {
+    "FileCabinetId": "",
+    "Fields": [
+      {
+        "SystemField": true,
+        "FieldName": "",
+        "FieldLabel": "",
+        "IsNull": true,
+        "ReadOnly": true,
+        "Item": 0,
+        "ItemElementName": ""
+      }
+    ],
+    "Flags": {
+      "IsCold": true,
+      "IsDBRecord": true,
+      "IsCheckedOut": true,
+      "IsCopyRightProtected": true,
+      "IsVoiceAvailable": true,
+      "HasAppendedDocuments": true,
+      "IsProtected": true,
+      "IsDeleted": true,
+      "IsEmail": true
+    },
+    "Links": [
+      {
+        "rel": "",
+        "href": ""
+      }
+    ],
+    "Sections": [
+      {
+        "SignatureStatus": [""],
+        "Pages": {
+          "Page": []
+        },
+        "Thumbnails": {
+          "Page": []
+        },
+        "Links": [
+          {
+            "rel": "",
+            "href": ""
+          }
+        ],
+        "Id": "",
+        "ContentType": "",
+        "HaveMorePages": true,
+        "PageCount": 0,
+        "FileSize": 0,
+        "OriginalFileName": "",
+        "ContentModified": "",
+        "HasTextAnnotation": true,
+        "AnnotationsPreview": true
+      }
+    ],
+    "ContentType": "",
+    "HaveMoreTotalPages": true,
+    "HasTextAnnotation": true,
+    "HasXmlDigitalSignatures": true,
+    "AnnotationsPreview": true,
+    "TotalPages": 0,
+    "Id": 0,
+    "Title": "",
+    "LastModified": "",
+    "LastModifiedSpecified": true,
+    "CreatedAt": "",
+    "CreatedAtSpecified": true,
+    "FileSize": 0,
+    "SectionCount": 0,
+    "IntellixTrust": "",
+    "VersionStatus": ""
+  }
+  
+   ```
+  
+  Please note that some of the properties in the response may be empty or have default values depending on the specific merge operation and the content of the documents being merged.
+  
+  Make sure to handle the response appropriately in your application based on the properties provided.
+}

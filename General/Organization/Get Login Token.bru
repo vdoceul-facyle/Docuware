@@ -1,0 +1,51 @@
+meta {
+  name: Get Login Token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/Organization/LoginToken
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "TargetProducts": [
+          "PlatformService"
+      ],
+      "Usage": "Multi",
+      "Lifetime": "1.00:00:00"
+  }
+}
+
+script:post-response {
+  const response = JSON.stringify(res.getBody());
+  bru.setEnvVar("LoginToken", response);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  ### POST /{{Platform}}/Organization/LoginToken
+  
+  This endpoint is used to log in to the organization and obtain a login token.
+  
+  #### Request Body
+  
+  - `TargetProducts` (array of strings, optional): An array of target products.
+  - `Usage` (string, optional): The usage of the login token.
+  - `Lifetime` (string, optional): The lifetime of the login token.
+      
+  
+  #### Response
+  
+  The response will be an HTML document with the status code 200. The HTML document returned contains the login page with various form fields for providing username, password, and other login options.
+}

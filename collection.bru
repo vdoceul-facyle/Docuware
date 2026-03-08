@@ -1,0 +1,93 @@
+meta {
+  name: DocuWare
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{AccessToken}}
+}
+
+docs {
+  **Last Updated: 4/25/2024**
+  
+  **Summary:**
+  
+  This collection contains examples of requests to the DocuWare Platform Services API.
+  
+  **Getting Started:**
+  
+  Getting started with the DocuWare Postman collection is easy and simply requires a small amount of up-front configuration.
+  
+  1. Set the current environment to "DocuWare"
+      1. If you do not have the "DocuWare" environment listed as one of your selections from the environments drop down, verify that you have imported the sample environment file that was included with the DocuWare Postman collection.
+  2. Set up the initial environment variable values.
+      1. The following environment values should be set based on the DocuWare system you will be executing the API requests against.
+          1. DocumentDateField - The name (ID) of the field that holds the document date in the target file cabinet.
+          2. DocumentTrayName - This is the name of the document tray you want to use for testing. If left blank, the default document tray is used.
+          3. DocumentTypeField - The name (ID) of the field that holds the document type in the target file cabinet.
+          4. DocumentTypeValue - This is the value that will be used in this field (IE. Storing, Searching, etc.).
+          5. DocumentTypeValueUpdated - This is the value that will be used when this index field is updated.
+          6. FileCabinetName - This is the name of the file cabinet to be used for testing. If left empty, the first file cabinet returned will be used.
+          7. Filename - This is the name of the file that will be used for storing new documents.
+          8. Password - This should be the password for the user that you are connecting to DocuWare as.
+          9. Platform - This should be set to '/DocuWare/Platform'. If it is not, ensure that it is.
+          10. ServerUrl - This should be the address of your DocuWare system (IE. [https://your-system.docuware.cloud](https://your-system.docuware.cloud))
+          11. Username - This should be the name of the user that you will be connecting to DocuWare as.
+          12. WindowsUsername - This is the username for the Windows user that is used for Windows Authentication. It should be provided in the format of "\\"
+          13. WindowsUserPassword - This is the password for the Windows user that is necessary for Windows Authentication,.
+  3. Authenticate with DocuWare
+      1. Once the environment variables have been configured, you need to obtain an access token for making requests to DocuWare.
+          1. Navigate to the following folder: DocuWare -> Authentication -> OAuth
+          2. Execute the requests in this folder in the order indicated by the name
+              1. 1\. Get Responsibile Identity Service
+              2. 2\. Get Identity Service Configuration
+              3. 3a - 3d - Execute one of these requests based on the information you have available.
+      2. Notes:
+          1. Step 3 is what provides the access token (which is saved in the 'AccessToken' environment variable). This token has a limited lifespan. If it expires, you only need to run the request in step 3 again (you do not need to executed the first 2 requests).
+          2. It should also be noted that DocuWare only supports certain grant types for authentication. Supported types are:
+              1. Username & Password
+              2. DocuWare Token
+              3. Trusted User Login (On premises only)
+              4. Windows Login (On premises only)
+  4. Executing DocuWare operational requests
+      1. Once you have obtained an access token, you can start making requests to DocuWare. It should be noted that some requests are dependent on other requests. For example, you can't download a document unless you have retrieved the ID of the file cabinet you are downloading from and the ID of the document you are downloading. Before a request is executed, it will check the relevant environment, and throw an error if they are empty.
+  
+  Common Scenarios:
+  
+  - Searching a File Cabinet
+      - Authenticate with DocuWare (as outlined in step 3)
+      - Get all File Cabinets: General -> Organization -> Get all File Cabinets and Document Trays
+          - If you filled out the "FileCabinetName" environment variable as outlined in step 1, then this will retrieve the ID of that File Cabinet and save it in an environment variable for use in requests that need it.
+      - Retrieve required dialogs: File Cabinets -> Dialogs -> Get all Dialogs
+      - Search for documents: File Cabinets -> Search -> Get Documents from a File Cabinet
+  - Uploading a Document
+      - Authenticate with DocuWare (as outlined in step 3)
+      - Get all File Cabinets: General -> Organization -> Get all File Cabinets and Document Trays
+          - If you filled out the "FileCabinetName" environment variable as outlined in step 1, then this will retrieve the ID of that File Cabinet and save it in an environment variable for use in requests that need it.
+      - Retrieve required dialogs: File Cabinets -> Dialogs -> Get all Dialogs
+      - Upload a document: File Cabinets -> Upload -> Create a Data Record & Upload File
+  - Downloading a Document
+      - Authenticate with DocuWare (as outlined in step 3)
+      - Get all File Cabinets: General -> Organization -> Get all File Cabinets and Document Trays
+          - If you filled out the "FileCabinetName" environment variable as outlined in step 1, then this will retrieve the ID of that File Cabinet and save it in an environment variable for use in requests that need it.
+      - Retrieve required dialogs: File Cabinets -> Dialogs -> Get all Dialogs
+      - Find a document to download: File Cabinets -> Search -> Get Documents from a File Cabinet
+          - The first X number of documents (where X represents the 'Count' parameter) will be returned and the ID of the first document will be saved in the 'DocID' environment variable.
+      - Download the specified document: Documents -> Download -> Download Document
+          - This will download the first document returned from the search in the previous step.
+  - Update Index Field(s)
+      - Authenticate with DocuWare (as outlined in step 3)
+      - Get all File Cabinets: General -> Organization -> Get all File Cabinets and Document Trays
+          - If you filled out the "FileCabinetName" environment variable as outlined in step 1, then this will retrieve the ID of that File Cabinet and save it in an environment variable for use in requests that need it.
+      - Find a document to download: File Cabinets -> Search -> Get Documents from a File Cabinet
+          - The first X number of documents (where X represents the 'Count' parameter) will be returned and the ID of the first document will be saved in the 'DocID' environment variable.
+      - Update the index values for the specified document: Documents -> Update Index Values -> Update Index Values
+          - Index fields for the specified document will be updated according to what is defined in the request body. By default, the request body uses index field information that was configured when the collection was setup.
+  
+  Notes:
+  
+  - It should be noted that every effort has been made to ensure that each request does a pre-execution check to ensure the necessary environment variables are present and not empty. If they are not present or are empty, an error will be thrown. In that case, check to ensure that the environment variable does exist and is not empty (it's possible you may need to execute another request before executing the one you are trying).
+}

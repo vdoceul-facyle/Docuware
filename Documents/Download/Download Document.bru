@@ -1,0 +1,55 @@
+meta {
+  name: Download Document
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/FileDownload?TargetFileType=Auto&KeepAnnotations=false
+  body: none
+  auth: inherit
+}
+
+params:query {
+  TargetFileType: Auto
+  KeepAnnotations: false
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("DocumentId") !== undefined && bru.getEnvVar("DocumentId") !== null) === false || bru.getEnvVar("DocumentId") === "") {        
+          throw new Error("DocumentId is empty or does not exist. Please ensure it exists and run the 'Get Documetns from a File Cabinet' request.");
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint is used to download a file from a specific document in a file cabinet. The file is downloaded in the format specified by the "TargetFileType" parameter.
+  
+  To download a file, make a GET request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Documents/{{DocumentId}}/FileDownload?TargetFileType=Auto&KeepAnnotations=false
+  
+   ```
+  
+  The request should include the following parameters:
+  
+  - `ServerUrl`: The URL of the server hosting the file cabinet.
+  - `Platform`: The platform on which the file cabinet is hosted.
+  - `FileCabinetId`: The ID of the file cabinet containing the document.
+  - `DocumentId`: The ID of the document from which the file should be downloaded.
+  - `TargetFileType` (optional): The desired file format of the downloaded file. If not specified, the file will be downloaded in the default format.
+  - `KeepAnnotations` (optional): A boolean value indicating whether to keep annotations in the downloaded file. If set to `false`, annotations will be removed from the file. If not specified, annotations will be kept in the file.
+      
+  
+  The response to this request will be the downloaded file. The response status code will be 200 if the file was successfully downloaded.
+  
+  Please note that the response provided in the execution is null, which means that no specific information about the downloaded file is available. The content of the downloaded file will vary depending on the document and file cabinet configuration.
+}

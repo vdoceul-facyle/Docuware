@@ -1,0 +1,30 @@
+meta {
+  name: Upload a Single File for a Data Record
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections?DocId={{DataRecordId}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  DocId: {{DataRecordId}}
+}
+
+headers {
+  Content-Type: application/pdf
+  Content-Disposition: file; filename="{{Filename}}"
+  X-File-ModifiedDate: 2020-08-26T00:00:00.000Z
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP POST request is used to add a new section to a specific data record in a file cabinet on the platform. The request should be made to the endpoint `{{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Sections?DocId={{DataRecordId}}`. The request does not include a request body, and the response will include information about the status of the operation, the pages, thumbnails, file details, and annotations related to the added section.
+}

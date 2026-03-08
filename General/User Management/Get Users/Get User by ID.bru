@@ -1,0 +1,63 @@
+meta {
+  name: Get User by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/Organization/UserByID?userId={{UserId}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  userId: {{UserId}}
+}
+
+headers {
+  Accept: application/json
+}
+
+script:pre-request {
+  if ((bru.getEnvVar("UserId") !== undefined && bru.getEnvVar("UserId") !== null) === false || bru.getEnvVar("UserId") === "") {        
+          throw new Error("UserId is empty or does not exist. Please ensure it exists and run the 'Get All Users' request");
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP GET request is used to retrieve information about a user in an organization based on their user ID (as returned in the response from "Get All Users"). The request is sent to the server URL and platform specified in the request URL.
+  
+  To retrieve information about a specific user, provide the user ID as a query parameter in the request URL. The user ID is passed as the value for the "userId" parameter.
+  
+  The execution of this request returns a response with a status code of 200, indicating a successful request. The response body contains the following information:
+  
+  - "IsHighSecurity": A boolean value indicating whether the user has high security settings enabled.
+  - "EMail": The email address associated with the user.
+  - "DefaultWebBasket": The default document tray for the user.
+      
+  - "OutOfOffice": An object containing information about the user's out-of-office status. It includes:
+      - "IsOutOfOffice": A boolean value indicating whether the user is currently out of office.
+      - "StartDateTime": The start date and time of the user's out-of-office period.
+      - "StartDateTimeSpecified": A boolean value indicating whether the start date and time is specified.
+      - "EndDateTimeSpecified": A boolean value indicating whether the end date and time is specified.
+  - "RegionalSettings": An object containing the user's regional settings. It includes:
+      - "Language": The language preference of the user.
+      - "Culture": The culture preference of the user.
+  - "Links": An array of objects representing links related to the user. Each object includes:
+      - "rel": The relationship of the link.
+      - "href": The URL of the link.
+  - "Id": The ID of the user.
+  - "Name": The name of the user.
+  - "DBName": The name of the user's database.
+  - "Active": A boolean value indicating whether the user is active.
+      
+  
+  Please note that specific values such as names and emails may not be included in this description for privacy reasons.
+  
+  To use this endpoint, make an HTTP GET request to the specified URL, providing the user ID as a query parameter. The server will respond with the requested user information.
+}

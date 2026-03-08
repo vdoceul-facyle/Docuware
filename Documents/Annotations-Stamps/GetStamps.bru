@@ -1,0 +1,60 @@
+meta {
+  name: GetStamps
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Stamps
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  const response = res.getBody();
+  const selectedStamp = response.Stamp[0];
+  bru.setEnvVar("StampId", selectedStamp.Id);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint allows you to retrieve the stamps associated with a specific file cabinet. The stamps are used to add visual elements to documents, such as signatures, form fields, and custom fields.
+  
+  To retrieve the stamps, you need to send an HTTP GET request to the following URL:
+  
+  ```
+  {{ServerUrl}}/{{Platform}}/FileCabinets/{{FileCabinetId}}/Stamps
+  
+   ```
+  
+  The response will be a JSON object with a `Stamp` property, which is an array of stamp objects. Each stamp object represents a unique stamp and contains the following properties:
+  
+  - `Type`: The type of the stamp.
+  - `FormField`: An array of form fields associated with the stamp.
+  - `Fields`: An array of custom fields associated with the stamp.
+  - `HeadFont`: The font settings for the stamp's header.
+  - `Item`: The type of the stamp item.
+  - `Links`: An array of links associated with the stamp.
+  - `PasswordProtected`: Indicates whether the stamp is password protected.
+  - `Signature`: The signature associated with the stamp.
+  - `Color`: The color of the stamp.
+  - `Name`: The name of the stamp.
+  - `DisplayName`: The display name of the stamp.
+  - `Overwrite`: Indicates whether the stamp should overwrite existing content.
+  - `Id`: The unique identifier of the stamp.
+  - `IsHidden`: Indicates whether the stamp is hidden.
+  - `Autosave`: The autosave setting for the stamp.
+  - `CloseAfterStampSet`: Indicates whether the stamp should be closed after being set.
+  - `AutomaticallyOpenNextDocument`: Indicates whether the next document should be automatically opened after setting the stamp.
+  - `KeepStampActive`: Indicates whether the stamp should remain active after being set.
+      
+  
+  Please note that the response provided is an example and the actual response may vary based on the specific stamps associated with the file cabinet.
+}
